@@ -1,0 +1,13 @@
+data/raw/*
+!data/raw/.gitkeep
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.pytest_cache/

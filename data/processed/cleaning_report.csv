@@ -1,0 +1,10 @@
+step,rows_removed,rows_left
+Raw rows (all NSW),0,1241897
+"Missing date, postcode or rent",15541,1226356
+Bedrooms unknown,13319,1213037
+Dwelling type other/unknown/invalid,68950,1144087
+0 bedrooms but not a unit (likely garage or space),857,1143230
+Weekly rent under $100,556,1142674
+"Weekly rent over $5,000",517,1142157
+Postcode not in ABS residential postcode list,58,1142099
+Outside Greater Sydney,312814,829285

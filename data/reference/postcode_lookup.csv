@@ -1,0 +1,612 @@
+postcode,suburbs,all_suburbs,region,share_in_greater_sydney,residential_mesh_blocks,in_greater_sydney
+2000,"Sydney, Haymarket, Millers Point +3 more",Barangaroo; Dawes Point; Haymarket; Millers Point; Sydney; The Rocks,Sydney - City and Inner South,1.0,84,True
+2007,Ultimo,Ultimo,Sydney - City and Inner South,1.0,34,True
+2008,"Chippendale, Darlington",Chippendale; Darlington,Sydney - City and Inner South,1.0,85,True
+2009,Pyrmont,Pyrmont,Sydney - City and Inner South,1.0,55,True
+2010,"Surry Hills, Darlinghurst",Darlinghurst; Surry Hills,Sydney - City and Inner South,1.0,311,True
+2011,"Potts Point, Elizabeth Bay, Woolloomooloo +1 more",Elizabeth Bay; Potts Point; Rushcutters Bay; Woolloomooloo,Sydney - City and Inner South,1.0,264,True
+2015,"Alexandria, Beaconsfield, Eveleigh",Alexandria; Beaconsfield; Eveleigh,Sydney - City and Inner South,1.0,111,True
+2016,Redfern,Redfern,Sydney - City and Inner South,1.0,130,True
+2017,"Waterloo, Zetland",Waterloo; Zetland,Sydney - City and Inner South,1.0,132,True
+2018,"Rosebery, Eastlakes",Eastlakes; Rosebery,Sydney - City and Inner South,1.0,142,True
+2019,"Botany, Banksmeadow",Banksmeadow; Botany,Sydney - City and Inner South,1.0,91,True
+2020,Mascot,Mascot,Sydney - City and Inner South,1.0,104,True
+2021,"Paddington, Centennial Park",Centennial Park; Paddington,Sydney - Eastern Suburbs,1.0,194,True
+2022,"Bondi Junction, Queens Park",Bondi Junction; Queens Park,Sydney - Eastern Suburbs,1.0,131,True
+2023,Bellevue Hill,Bellevue Hill,Sydney - Eastern Suburbs,1.0,126,True
+2024,"Bronte, Waverley",Bronte; Waverley,Sydney - Eastern Suburbs,1.0,142,True
+2025,Woollahra,Woollahra,Sydney - Eastern Suburbs,1.0,104,True
+2026,"Bondi Beach, Bondi, North Bondi +1 more",Bondi; Bondi Beach; North Bondi; Tamarama,Sydney - Eastern Suburbs,1.0,432,True
+2027,"Darling Point, Edgecliff, Point Piper",Darling Point; Edgecliff; Point Piper,Sydney - Eastern Suburbs,1.0,116,True
+2028,Double Bay,Double Bay,Sydney - Eastern Suburbs,1.0,72,True
+2029,Rose Bay,Rose Bay,Sydney - Eastern Suburbs,1.0,123,True
+2030,"Vaucluse, Dover Heights, Watsons Bay",Dover Heights; Vaucluse; Watsons Bay,Sydney - Eastern Suburbs,1.0,156,True
+2031,"Randwick, Clovelly",Clovelly; Randwick,Sydney - Eastern Suburbs,1.0,400,True
+2032,"Kingsford, Daceyville",Daceyville; Kingsford,Sydney - Eastern Suburbs,1.0,164,True
+2033,Kensington,Kensington,Sydney - Eastern Suburbs,1.0,123,True
+2034,"Coogee, South Coogee",Coogee; South Coogee,Sydney - Eastern Suburbs,1.0,274,True
+2035,"Maroubra, Pagewood",Maroubra; Pagewood,Sydney - Eastern Suburbs,1.0,325,True
+2036,"Matraville, Hillsdale, Little Bay +5 more",Chifley; Eastgardens; Hillsdale; La Perouse; Little Bay; Malabar; Matraville; Phillip Bay,Sydney - Eastern Suburbs,1.0,252,True
+2037,"Glebe, Forest Lodge",Forest Lodge; Glebe,Sydney - City and Inner South,1.0,186,True
+2038,Annandale,Annandale,Sydney - Inner West,1.0,108,True
+2039,Rozelle,Rozelle,Sydney - Inner West,1.0,85,True
+2040,"Leichhardt, Lilyfield",Leichhardt; Lilyfield,Sydney - Inner West,1.0,236,True
+2041,"Balmain, Birchgrove, Balmain East",Balmain; Balmain East; Birchgrove,Sydney - Inner West,1.0,177,True
+2042,"Newtown, Enmore, Marrickville",Enmore; Marrickville; Newtown,Sydney - City and Inner South,1.0,233,True
+2043,Erskineville,Erskineville,Sydney - City and Inner South,1.0,69,True
+2044,"St Peters, Tempe, Sydenham",St Peters; Sydenham; Tempe,Sydney - City and Inner South,1.0,76,True
+2045,Haberfield,Haberfield,Sydney - Inner West,1.0,67,True
+2046,"Five Dock, Abbotsford, Russell Lea +4 more",Abbotsford; Canada Bay; Chiswick; Five Dock; Rodd Point; Russell Lea; Wareemba,Sydney - Inner West,1.0,298,True
+2047,Drummoyne,Drummoyne,Sydney - Inner West,1.0,145,True
+2048,Stanmore,Stanmore,Sydney - City and Inner South,1.0,88,True
+2049,"Petersham, Lewisham",Lewisham; Petersham,Sydney - City and Inner South,1.0,137,True
+2050,Camperdown,Camperdown,Sydney - City and Inner South,1.0,86,True
+2060,"North Sydney, Waverton, McMahons Point +1 more",Lavender Bay; McMahons Point; North Sydney; Waverton,Sydney - North Sydney and Hornsby,1.0,184,True
+2061,"Kirribilli, Milsons Point",Kirribilli; Milsons Point,Sydney - North Sydney and Hornsby,1.0,81,True
+2062,Cammeray,Cammeray,Sydney - North Sydney and Hornsby,1.0,90,True
+2063,Northbridge,Northbridge,Sydney - North Sydney and Hornsby,1.0,70,True
+2064,Artarmon,Artarmon,Sydney - North Sydney and Hornsby,1.0,100,True
+2065,"Wollstonecraft, Naremburn, Crows Nest +2 more",Crows Nest; Greenwich; Naremburn; St Leonards; Wollstonecraft,Sydney - North Sydney and Hornsby,1.0,343,True
+2066,"Lane Cove North, Lane Cove, Lane Cove West +4 more",Lane Cove; Lane Cove North; Lane Cove West; Linley Point; Longueville; Northwood; Riverview,Sydney - North Sydney and Hornsby,1.0,358,True
+2067,"Chatswood, Chatswood West",Chatswood; Chatswood West,Sydney - North Sydney and Hornsby,1.0,234,True
+2068,"Willoughby, North Willoughby, Castlecrag +2 more",Castlecrag; Middle Cove; North Willoughby; Willoughby; Willoughby East,Sydney - North Sydney and Hornsby,1.0,177,True
+2069,"Roseville, Castle Cove, Roseville Chase",Castle Cove; Roseville; Roseville Chase,Sydney - North Sydney and Hornsby,1.0,146,True
+2070,"Lindfield, East Lindfield",East Lindfield; Lindfield,Sydney - North Sydney and Hornsby,1.0,133,True
+2071,"Killara, East Killara",East Killara; Killara,Sydney - North Sydney and Hornsby,1.0,127,True
+2072,Gordon,Gordon,Sydney - North Sydney and Hornsby,1.0,74,True
+2073,"Pymble, West Pymble",Pymble; West Pymble,Sydney - North Sydney and Hornsby,1.0,139,True
+2074,"Turramurra, North Turramurra, South Turramurra +1 more",North Turramurra; South Turramurra; Turramurra; Warrawee,Sydney - North Sydney and Hornsby,1.0,218,True
+2075,"St Ives, St Ives Chase",St Ives; St Ives Chase,Sydney - North Sydney and Hornsby,1.0,184,True
+2076,"Wahroonga, Normanhurst, North Wahroonga",Normanhurst; North Wahroonga; Wahroonga,Sydney - North Sydney and Hornsby,1.0,232,True
+2077,"Hornsby, Hornsby Heights, Asquith +1 more",Asquith; Hornsby; Hornsby Heights; Waitara,Sydney - North Sydney and Hornsby,1.0,375,True
+2079,Mount Colah,Mount Colah,Sydney - North Sydney and Hornsby,1.0,62,True
+2080,Mount Kuring-Gai,Mount Kuring-Gai,Sydney - North Sydney and Hornsby,1.0,12,True
+2081,"Berowra, Cowan",Berowra; Cowan,Sydney - North Sydney and Hornsby,1.0,41,True
+2082,"Berowra Heights, Berowra Waters",Berowra Heights; Berowra Waters,Sydney - North Sydney and Hornsby,1.0,48,True
+2083,"Brooklyn, Dangar Island, Bar Point +4 more",Bar Point; Brooklyn; Cheero Point; Cogra Bay; Dangar Island; Milsons Passage; Mooney Mooney,Sydney - North Sydney and Hornsby,1.0,26,True
+2084,"Terrey Hills, Duffys Forest, Cottage Point",Cottage Point; Duffys Forest; Terrey Hills,Sydney - Northern Beaches,1.0,32,True
+2085,"Belrose, Davidson",Belrose; Davidson,Sydney - Northern Beaches,1.0,95,True
+2086,Frenchs Forest,Frenchs Forest,Sydney - Northern Beaches,1.0,115,True
+2087,"Forestville, Killarney Heights",Forestville; Killarney Heights,Sydney - Northern Beaches,1.0,108,True
+2088,Mosman,Mosman,Sydney - North Sydney and Hornsby,1.0,359,True
+2089,"Neutral Bay, Kurraba Point",Kurraba Point; Neutral Bay,Sydney - North Sydney and Hornsby,1.0,165,True
+2090,"Cremorne, Cremorne Point",Cremorne; Cremorne Point,Sydney - North Sydney and Hornsby,1.0,191,True
+2092,Seaforth,Seaforth,Sydney - Northern Beaches,1.0,68,True
+2093,"Balgowlah, Manly Vale, North Balgowlah +2 more",Balgowlah; Balgowlah Heights; Clontarf; Manly Vale; North Balgowlah,Sydney - Northern Beaches,1.0,225,True
+2094,Fairlight,Fairlight,Sydney - Northern Beaches,1.0,71,True
+2095,Manly,Manly,Sydney - Northern Beaches,1.0,211,True
+2096,"Freshwater, Queenscliff, Curl Curl",Curl Curl; Freshwater; Queenscliff,Sydney - Northern Beaches,1.0,171,True
+2097,"Collaroy, Collaroy Plateau, Wheeler Heights",Collaroy; Collaroy Plateau; Wheeler Heights,Sydney - Northern Beaches,1.0,160,True
+2099,"Dee Why, Narraweena, Cromer +2 more",Cromer; Dee Why; Narraweena; North Curl Curl; Oxford Falls,Sydney - Northern Beaches,1.0,437,True
+2100,"Allambie Heights, Beacon Hill, Brookvale +1 more",Allambie Heights; Beacon Hill; Brookvale; North Manly,Sydney - Northern Beaches,1.0,188,True
+2101,"Narrabeen, North Narrabeen, Elanora Heights +1 more",Elanora Heights; Ingleside; Narrabeen; North Narrabeen,Sydney - Northern Beaches,1.0,179,True
+2102,Warriewood,Warriewood,Sydney - Northern Beaches,1.0,56,True
+2103,Mona Vale,Mona Vale,Sydney - Northern Beaches,1.0,113,True
+2104,Bayview,Bayview,Sydney - Northern Beaches,1.0,35,True
+2105,"Church Point, Scotland Island, Lovett Bay +2 more",Church Point; Elvina Bay; Lovett Bay; Morning Bay; Scotland Island,Sydney - Northern Beaches,1.0,24,True
+2106,Newport,Newport,Sydney - Northern Beaches,1.0,95,True
+2107,"Avalon Beach, Bilgola Plateau, Clareville +2 more",Avalon Beach; Bilgola Beach; Bilgola Plateau; Clareville; Whale Beach,Sydney - Northern Beaches,1.0,152,True
+2108,"Palm Beach, Great Mackerel Beach, Coasters Retreat",Coasters Retreat; Great Mackerel Beach; Palm Beach,Sydney - Northern Beaches,1.0,36,True
+2110,"Hunters Hill, Woolwich",Hunters Hill; Woolwich,Sydney - Ryde,1.0,95,True
+2111,"Gladesville, Tennyson Point, Huntleys Cove +2 more",Gladesville; Henley; Huntleys Cove; Huntleys Point; Tennyson Point,Sydney - Ryde,1.0,162,True
+2112,"Ryde, Putney, Denistone East",Denistone East; Putney; Ryde,Sydney - Ryde,1.0,318,True
+2113,"North Ryde, Macquarie Park, East Ryde",East Ryde; Macquarie Park; North Ryde,Sydney - Ryde,1.0,211,True
+2114,"West Ryde, Meadowbank, Denistone +3 more",Denistone; Denistone West; Meadowbank; Melrose Park; Ryde; West Ryde,Sydney - Ryde,1.0,242,True
+2115,Ermington,Ermington,Sydney - Parramatta,1.0,103,True
+2116,Rydalmere,Rydalmere,Sydney - Parramatta,1.0,61,True
+2117,"Oatlands, Dundas Valley, Telopea +2 more",Carlingford; Dundas; Dundas Valley; Oatlands; Telopea,Sydney - Parramatta,1.0,211,True
+2118,Carlingford,Carlingford,Sydney - Parramatta,1.0,216,True
+2119,"Beecroft, Cheltenham",Beecroft; Cheltenham,Sydney - Ryde,1.0,101,True
+2120,"Thornleigh, Pennant Hills, Westleigh",Pennant Hills; Thornleigh; Westleigh,Sydney - North Sydney and Hornsby,1.0,176,True
+2121,"Epping, North Epping",Epping; North Epping,Sydney - Ryde,1.0,273,True
+2122,"Eastwood, Marsfield",Eastwood; Marsfield,Sydney - Ryde,1.0,298,True
+2125,West Pennant Hills,West Pennant Hills,Sydney - Baulkham Hills and Hawkesbury,1.0,140,True
+2126,Cherrybrook,Cherrybrook,Sydney - Baulkham Hills and Hawkesbury,1.0,156,True
+2127,"Newington, Wentworth Point, Sydney Olympic Park",Newington; Sydney Olympic Park; Wentworth Point,Sydney - Parramatta,1.0,79,True
+2128,Silverwater,Silverwater,Sydney - Parramatta,1.0,22,True
+2130,Summer Hill,Summer Hill,Sydney - Inner West,1.0,94,True
+2131,Ashfield,Ashfield,Sydney - Inner West,1.0,258,True
+2132,Croydon,Croydon,Sydney - Inner West,1.0,104,True
+2133,Croydon Park,Croydon Park,Sydney - Inner West,1.0,118,True
+2134,Burwood,Burwood,Sydney - Inner West,1.0,144,True
+2135,Strathfield,Strathfield,Sydney - Inner West,1.0,229,True
+2136,"Enfield, Strathfield South, Burwood Heights",Burwood Heights; Enfield; Strathfield South,Sydney - Inner West,1.0,69,True
+2137,"Concord, North Strathfield, Breakfast Point +2 more",Breakfast Point; Cabarita; Concord; Mortlake; North Strathfield,Sydney - Inner West,1.0,240,True
+2138,"Concord West, Rhodes, Liberty Grove",Concord West; Liberty Grove; Rhodes,Sydney - Inner West,1.0,106,True
+2140,"Homebush, Homebush West",Homebush; Homebush West,Sydney - Inner West,1.0,148,True
+2141,"Lidcombe, Berala",Berala; Lidcombe,Sydney - Parramatta,1.0,226,True
+2142,"Granville, South Granville, Rosehill +2 more",Granville; Holroyd; Merrylands; Rosehill; South Granville,Sydney - Parramatta,1.0,260,True
+2143,"Regents Park, Birrong, Potts Hill",Birrong; Potts Hill; Regents Park,Sydney - Parramatta,1.0,79,True
+2144,Auburn,Auburn,Sydney - Parramatta,1.0,269,True
+2145,"Greystanes, Westmead, Wentworthville +6 more",Constitution Hill; Girraween; Greystanes; Mays Hill; Pemulwuy; Pendle Hill; South Wentworthville; Wentworthville; Westmead,Sydney - Parramatta,1.0,766,True
+2146,"Toongabbie, Old Toongabbie",Old Toongabbie; Toongabbie,Sydney - Parramatta,1.0,181,True
+2147,"Seven Hills, Kings Langley, Lalor Park",Kings Langley; Lalor Park; Seven Hills,Sydney - Blacktown,1.0,317,True
+2148,"Blacktown, Marayong, Prospect +1 more",Blacktown; Kings Park; Marayong; Prospect,Sydney - Blacktown,1.0,536,True
+2150,"Parramatta, Harris Park",Harris Park; Parramatta,Sydney - Parramatta,1.0,301,True
+2151,"North Parramatta, North Rocks",North Parramatta; North Rocks,Sydney - Parramatta,1.0,225,True
+2152,Northmead,Northmead,Sydney - Parramatta,1.0,108,True
+2153,"Baulkham Hills, Winston Hills, Bella Vista +1 more",Baulkham Hills; Bella Vista; Norwest; Winston Hills,Sydney - Baulkham Hills and Hawkesbury,1.0,478,True
+2154,Castle Hill,Castle Hill,Sydney - Baulkham Hills and Hawkesbury,1.0,324,True
+2155,"Kellyville, North Kellyville, Kellyville Ridge +2 more",Beaumont Hills; Kellyville; Kellyville Ridge; North Kellyville; Rouse Hill,Sydney - Baulkham Hills and Hawkesbury,1.0,537,True
+2156,"Glenhaven, Kenthurst, Annangrove",Annangrove; Glenhaven; Kenthurst,Sydney - Baulkham Hills and Hawkesbury,1.0,87,True
+2157,Glenorie,Glenorie,Sydney - Baulkham Hills and Hawkesbury,1.0,13,True
+2158,"Dural, Middle Dural",Dural; Middle Dural,Sydney - Baulkham Hills and Hawkesbury,1.0,66,True
+2159,"Galston, Arcadia",Arcadia; Galston,Sydney - Baulkham Hills and Hawkesbury,1.0,25,True
+2160,"Merrylands, Merrylands West",Merrylands; Merrylands West,Sydney - Parramatta,1.0,340,True
+2161,"Guildford, Guildford West, Old Guildford +1 more",Guildford; Guildford West; Old Guildford; Yennora,Sydney - Parramatta,1.0,273,True
+2162,"Chester Hill, Sefton",Chester Hill; Sefton,Sydney - Parramatta,1.0,151,True
+2163,"Villawood, Carramar, Lansdowne",Carramar; Lansdowne; Villawood,Sydney - Parramatta,1.0,88,True
+2164,"Smithfield, Wetherill Park, Woodpark",Smithfield; Wetherill Park; Woodpark,Sydney - South West,1.0,161,True
+2165,"Fairfield, Fairfield West, Fairfield Heights +1 more",Fairfield; Fairfield East; Fairfield Heights; Fairfield West,Sydney - South West,1.0,370,True
+2166,"Cabramatta, Canley Heights, Canley Vale +2 more",Cabramatta; Cabramatta West; Canley Heights; Canley Vale; Lansvale,Sydney - South West,1.0,465,True
+2167,Glenfield,Glenfield,Sydney - Outer South West,1.0,84,True
+2168,"Green Valley, Hinchinbrook, Busby +5 more",Ashcroft; Busby; Cartwright; Green Valley; Heckenberg; Hinchinbrook; Miller; Sadleir,Sydney - South West,1.0,329,True
+2170,"Liverpool, Casula, Prestons +6 more",Casula; Chipping Norton; Hammondville; Liverpool; Lurnea; Moorebank; Mount Pritchard; Prestons; Warwick Farm,Sydney - South West,1.0,865,True
+2171,"West Hoxton, Cecil Hills, Middleton Grange +4 more",Carnes Hill; Cecil Hills; Elizabeth Hills; Horningsea Park; Hoxton Park; Middleton Grange; West Hoxton,Sydney - South West,1.0,267,True
+2172,"Voyager Point, Sandy Point, Pleasure Point",Pleasure Point; Sandy Point; Voyager Point,Sydney - South West,1.0,19,True
+2173,"Wattle Grove, Holsworthy",Holsworthy; Wattle Grove,Sydney - South West,1.0,107,True
+2174,Edmondson Park,Edmondson Park,Sydney - South West,1.0,74,True
+2175,Horsley Park,Horsley Park,Sydney - South West,1.0,16,True
+2176,"Bossley Park, Edensor Park, St Johns Park +4 more",Abbotsbury; Bossley Park; Edensor Park; Greenfield Park; Prairiewood; St Johns Park; Wakeley,Sydney - South West,1.0,402,True
+2177,"Bonnyrigg, Bonnyrigg Heights",Bonnyrigg; Bonnyrigg Heights,Sydney - South West,1.0,137,True
+2178,"Kemps Creek, Mount Vernon, Cecil Park",Cecil Park; Kemps Creek; Mount Vernon,Sydney - South West,1.0,27,True
+2179,"Leppington, Austral",Austral; Leppington,Sydney - South West,1.0,130,True
+2190,"Greenacre, Mount Lewis",Greenacre; Mount Lewis,Sydney - Inner South West,1.0,200,True
+2191,Belfield,Belfield,Sydney - Inner South West,1.0,53,True
+2192,Belmore,Belmore,Sydney - Inner South West,1.0,131,True
+2193,"Canterbury, Hurlstone Park, Ashbury",Ashbury; Canterbury; Hurlstone Park,Sydney - Inner West,1.0,156,True
+2194,Campsie,Campsie,Sydney - Inner South West,1.0,221,True
+2195,"Lakemba, Wiley Park",Lakemba; Wiley Park,Sydney - Inner South West,1.0,252,True
+2196,"Punchbowl, Roselands",Punchbowl; Roselands,Sydney - Inner South West,1.0,274,True
+2197,Bass Hill,Bass Hill,Sydney - Inner South West,1.0,73,True
+2198,"Georges Hall, Bass Hill",Bass Hill; Georges Hall,Sydney - Inner South West,1.0,72,True
+2199,Yagoona,Yagoona,Sydney - Inner South West,1.0,152,True
+2200,"Bankstown, Condell Park",Bankstown; Condell Park,Sydney - Inner South West,1.0,393,True
+2203,Dulwich Hill,Dulwich Hill,Sydney - Inner West,1.0,159,True
+2204,Marrickville,Marrickville,Sydney - City and Inner South,1.0,284,True
+2205,"Arncliffe, Wolli Creek, Turrella",Arncliffe; Turrella; Wolli Creek,Sydney - Inner South West,1.0,133,True
+2206,"Earlwood, Clemton Park",Clemton Park; Earlwood,Sydney - Inner South West,1.0,185,True
+2207,"Bexley, Bexley North, Bardwell Park +1 more",Bardwell Park; Bardwell Valley; Bexley; Bexley North,Sydney - Inner South West,1.0,292,True
+2208,Kingsgrove,Kingsgrove,Sydney - Inner South West,1.0,114,True
+2209,"Beverly Hills, Narwee",Beverly Hills; Narwee,Sydney - Inner South West,1.0,155,True
+2210,"Peakhurst, Riverwood, Lugarno +1 more",Lugarno; Peakhurst; Peakhurst Heights; Riverwood,Sydney - Inner South West,1.0,278,True
+2211,"Padstow, Padstow Heights",Padstow; Padstow Heights,Sydney - Inner South West,1.0,158,True
+2212,"Revesby, Revesby Heights",Revesby; Revesby Heights,Sydney - Inner South West,1.0,145,True
+2213,"Panania, Picnic Point, East Hills",East Hills; Panania; Picnic Point,Sydney - Inner South West,1.0,203,True
+2214,Milperra,Milperra,Sydney - Inner South West,1.0,34,True
+2216,"Rockdale, Brighton-Le-Sands, Banksia +1 more",Banksia; Brighton-Le-Sands; Kyeemagh; Rockdale,Sydney - Inner South West,1.0,292,True
+2217,"Kogarah, Monterey, Ramsgate Beach +3 more",Beverley Park; Kogarah; Kogarah Bay; Monterey; Ramsgate; Ramsgate Beach,Sydney - Inner South West,1.0,302,True
+2218,"Carlton, Allawah, Bexley",Allawah; Bexley; Carlton,Sydney - Inner South West,1.0,184,True
+2219,"Sans Souci, Dolls Point, Sandringham",Dolls Point; Sandringham; Sans Souci,Sydney - Inner South West,1.0,164,True
+2220,"Hurstville, Hurstville Grove",Hurstville; Hurstville Grove,Sydney - Inner South West,1.0,266,True
+2221,"Blakehurst, South Hurstville, Connells Point +2 more",Blakehurst; Carss Park; Connells Point; Kyle Bay; South Hurstville,Sydney - Inner South West,1.0,171,True
+2222,"Penshurst, Beverly Hills",Beverly Hills; Penshurst,Sydney - Inner South West,1.0,136,True
+2223,"Mortdale, Oatley",Mortdale; Oatley,Sydney - Inner South West,1.0,212,True
+2224,"Sylvania, Sylvania Waters, Kangaroo Point",Kangaroo Point; Sylvania; Sylvania Waters,Sydney - Sutherland,1.0,133,True
+2225,Oyster Bay,Oyster Bay,Sydney - Sutherland,1.0,44,True
+2226,"Jannali, Como, Bonnet Bay +1 more",Bonnet Bay; Como; Jannali; Oyster Bay,Sydney - Sutherland,1.0,116,True
+2227,"Gymea, Gymea Bay, Kirrawee",Gymea; Gymea Bay; Kirrawee,Sydney - Sutherland,1.0,142,True
+2228,"Miranda, Yowie Bay",Miranda; Yowie Bay,Sydney - Sutherland,1.0,182,True
+2229,"Caringbah South, Caringbah, Taren Point +3 more",Caringbah; Caringbah South; Dolans Bay; Lilli Pilli; Port Hacking; Taren Point,Sydney - Sutherland,1.0,282,True
+2230,"Cronulla, Woolooware, Burraneer +3 more",Bundeena; Burraneer; Cronulla; Greenhills Beach; Maianbar; Woolooware,Sydney - Sutherland,1.0,397,True
+2231,Kurnell,Kurnell,Sydney - Sutherland,1.0,20,True
+2232,"Sutherland, Kirrawee, Loftus +3 more",Grays Point; Kareela; Kirrawee; Loftus; Sutherland; Woronora,Sydney - Sutherland,1.0,322,True
+2233,"Engadine, Heathcote, Woronora Heights +2 more",Engadine; Heathcote; Waterfall; Woronora Heights; Yarrawarrah,Sydney - Sutherland,1.0,248,True
+2234,"Menai, Illawong, Bangor +2 more",Alfords Point; Bangor; Barden Ridge; Illawong; Menai,Sydney - Sutherland,1.0,256,True
+2250,"Wyoming, Narara, East Gosford +16 more",East Gosford; Erina; Gosford; Holgate; Kariong; Lisarow; Matcham; Mount Elliot; Narara; Niagara Park; North Gosford; Point Clare; Point Frederick; Somersby; Springfield; Tascott; Wendoree Park; West Gosford; Wyoming,Central Coast,1.0,655,True
+2251,"Green Point, Kincumber, Avoca Beach +8 more",Avoca Beach; Bensville; Copacabana; Davistown; Green Point; Kincumber; Kincumber South; Macmasters Beach; Picketts Valley; Saratoga; Yattalunga,Central Coast,1.0,348,True
+2256,"Woy Woy, Blackwall, Pearl Beach +6 more",Blackwall; Horsfield Bay; Koolewong; Little Wobby; Patonga; Pearl Beach; Phegans Bay; Woy Woy; Woy Woy Bay,Central Coast,1.0,200,True
+2257,"Umina Beach, Ettalong Beach, Booker Bay +8 more",Booker Bay; Daleys Point; Empire Bay; Ettalong Beach; Hardys Bay; Killcare; Killcare Heights; Pretty Beach; St Huberts Island; Umina Beach; Wagstaffe,Central Coast,1.0,393,True
+2258,"Ourimbah, Fountaindale, Kangy Angy",Fountaindale; Kangy Angy; Ourimbah,Central Coast,1.0,43,True
+2259,"Hamlyn Terrace, Wyong, Lake Munmorah +22 more",Chain Valley Bay; Gwandalan; Hamlyn Terrace; Jilliby; Kanwal; Kingfisher Shores; Lake Munmorah; Mannering Park; Mardi; Rocky Point; Summerland Point; Tacoma; Tacoma South; Tuggerah; Tuggerawong; Wadalba; Wallarah; Warnervale; Watanobbi; Woongarrah; Wyee; Wyee Point; Wyong; Wyongah; Yarramalong,Central Coast,0.951,566,True
+2260,"Terrigal, Wamberal, Forresters Beach +2 more",Erina Heights; Forresters Beach; North Avoca; Terrigal; Wamberal,Central Coast,1.0,264,True
+2261,"Bateau Bay, Long Jetty, The Entrance +11 more",Bateau Bay; Berkeley Vale; Blue Bay; Chittaway Bay; Chittaway Point; Glenning Valley; Killarney Vale; Long Jetty; Magenta; Shelly Beach; The Entrance; The Entrance North; Toowoon Bay; Tumbi Umbi,Central Coast,1.0,604,True
+2262,"Blue Haven, San Remo, Budgewoi +4 more",Blue Haven; Budgewoi; Buff Point; Doyalson; Doyalson North; Halekulani; San Remo,Central Coast,1.0,199,True
+2263,"Gorokan, Toukley, Lake Haven +4 more",Canton Beach; Charmhaven; Gorokan; Lake Haven; Norah Head; Noraville; Toukley,Central Coast,1.0,276,True
+2264,"Bonnells Bay, Morisset, Dora Creek +9 more",Balcolyn; Bonnells Bay; Brightwaters; Dora Creek; Eraring; Mirrabooka; Morisset; Morisset Park; Silverwater; Sunshine; Windermere Park; Yarrawonga Park,Newcastle and Lake Macquarie,0.0,157,False
+2265,Cooranbong,Cooranbong,Newcastle and Lake Macquarie,0.0,60,False
+2267,Wangi Wangi,Wangi Wangi,Newcastle and Lake Macquarie,0.0,31,False
+2278,"Barnsley, Killingworth",Barnsley; Killingworth,Newcastle and Lake Macquarie,0.0,24,False
+2280,"Belmont, Belmont North, Valentine +5 more",Belmont; Belmont North; Belmont South; Croudace Bay; Floraville; Jewells; Marks Point; Valentine,Newcastle and Lake Macquarie,0.0,280,False
+2281,"Swansea, Caves Beach, Blacksmiths +6 more",Blacksmiths; Cams Wharf; Catherine Hill Bay; Caves Beach; Murrays Beach; Nords Wharf; Pelican; Swansea; Swansea Heads,Newcastle and Lake Macquarie,0.0,179,False
+2282,"Warners Bay, Eleebana, Lakelands",Eleebana; Lakelands; Warners Bay,Newcastle and Lake Macquarie,0.0,153,False
+2283,"Toronto, Blackalls Park, Bolton Point +11 more",Arcadia Vale; Awaba; Balmoral; Blackalls Park; Bolton Point; Buttaba; Carey Bay; Coal Point; Fassifern; Fennell Bay; Fishing Point; Kilaben Bay; Rathmines; Toronto,Newcastle and Lake Macquarie,0.0,249,False
+2284,"Speers Point, Boolaroo, Argenton +4 more",Argenton; Boolaroo; Booragul; Marmong Point; Speers Point; Teralba; Woodrising,Newcastle and Lake Macquarie,0.0,111,False
+2285,"Cameron Park, Cardiff, Edgeworth +4 more",Cameron Park; Cardiff; Cardiff Heights; Cardiff South; Edgeworth; Glendale; Macquarie Hills,Newcastle and Lake Macquarie,0.0,319,False
+2286,"West Wallsend, Holmesville, Seahampton",Holmesville; Seahampton; West Wallsend,Newcastle and Lake Macquarie,0.0,37,False
+2287,"Wallsend, Maryland, Fletcher +4 more",Birmingham Gardens; Elermore Vale; Fletcher; Maryland; Minmi; Rankin Park; Wallsend,Newcastle and Lake Macquarie,0.0,366,False
+2289,"Adamstown, Adamstown Heights, Kotara +4 more",Adamstown; Adamstown Heights; Garden Suburb; Highfields; Kotara; Kotara South; New Lambton,Newcastle and Lake Macquarie,0.0,193,False
+2290,"Charlestown, Mount Hutton, Gateshead +6 more",Charlestown; Dudley; Gateshead; Hillsborough; Kahibah; Mount Hutton; Redhead; Tingira Heights; Whitebridge,Newcastle and Lake Macquarie,0.0,341,False
+2291,"Merewether, Merewether Heights, The Junction",Merewether; Merewether Heights; The Junction,Newcastle and Lake Macquarie,0.0,147,False
+2292,"Broadmeadow, Hamilton North",Broadmeadow; Hamilton North,Newcastle and Lake Macquarie,0.0,30,False
+2293,"Maryville, Wickham",Maryville; Wickham,Newcastle and Lake Macquarie,0.0,23,False
+2294,Carrington,Carrington,Newcastle and Lake Macquarie,0.0,27,False
+2295,"Stockton, Fern Bay",Fern Bay; Stockton,Newcastle and Lake Macquarie,0.0,73,False
+2296,Islington,Islington,Newcastle and Lake Macquarie,0.0,20,False
+2297,Tighes Hill,Tighes Hill,Newcastle and Lake Macquarie,0.0,18,False
+2298,"Waratah, Waratah West, Georgetown",Georgetown; Waratah; Waratah West,Newcastle and Lake Macquarie,0.0,102,False
+2299,"Lambton, North Lambton, Jesmond",Jesmond; Lambton; North Lambton,Newcastle and Lake Macquarie,0.0,114,False
+2300,"Cooks Hill, Newcastle, The Hill +2 more",Bar Beach; Cooks Hill; Newcastle; Newcastle East; The Hill,Newcastle and Lake Macquarie,0.0,150,False
+2302,Newcastle West,Newcastle West,Newcastle and Lake Macquarie,0.0,9,False
+2303,"Hamilton, Hamilton South, Hamilton East +1 more",Hamilton; Hamilton East; Hamilton South; Newcastle West,Newcastle and Lake Macquarie,0.0,106,False
+2304,"Mayfield, Mayfield West, Mayfield East +2 more",Mayfield; Mayfield East; Mayfield West; Sandgate; Warabrook,Newcastle and Lake Macquarie,0.0,182,False
+2305,"New Lambton, New Lambton Heights",New Lambton; New Lambton Heights,Newcastle and Lake Macquarie,0.0,137,False
+2306,Windale,Windale,Newcastle and Lake Macquarie,0.0,35,False
+2307,Shortland,Shortland,Newcastle and Lake Macquarie,0.0,38,False
+2311,"East Gresford, Gresford",East Gresford; Gresford,Hunter Valley exc Newcastle,0.0,3,False
+2312,Nabiac,Nabiac,Mid North Coast,0.0,7,False
+2315,"Nelson Bay, Corlette, Shoal Bay +1 more",Corlette; Fingal Bay; Nelson Bay; Shoal Bay,Hunter Valley exc Newcastle,0.0,253,False
+2316,"Anna Bay, Boat Harbour, One Mile +3 more",Anna Bay; Boat Harbour; Bobs Farm; Fishermans Bay; One Mile; Taylors Beach,Hunter Valley exc Newcastle,0.0,66,False
+2317,"Salamander Bay, Soldiers Point",Salamander Bay; Soldiers Point,Hunter Valley exc Newcastle,0.0,89,False
+2318,"Medowie, Salt Ash, Williamtown +2 more",Fullerton Cove; Medowie; Oyster Cove; Salt Ash; Williamtown,Hunter Valley exc Newcastle,0.0,94,False
+2319,"Tanilba Bay, Lemon Tree Passage, Mallabula",Lemon Tree Passage; Mallabula; Tanilba Bay,Hunter Valley exc Newcastle,0.0,80,False
+2320,"Rutherford, Aberglasslyn, Maitland +14 more",Aberglasslyn; Bolwarra; Bolwarra Heights; Glen Oak; Horseshoe Bend; Largs; Lorn; Louth Park; Maitland; Oakhampton; Oakhampton Heights; Pokolbin; Rutherford; South Maitland; Telarah; Wallalong; Windella,Hunter Valley exc Newcastle,0.0,330,False
+2321,"Gillieston Heights, Cliftleigh, Heddon Greta +5 more",Clarence Town; Cliftleigh; Gillieston Heights; Heddon Greta; Hinton; Lochinvar; Morpeth; Raworth,Hunter Valley exc Newcastle,0.0,139,False
+2322,"Thornton, Chisholm, Beresfield +5 more",Beresfield; Black Hill; Chisholm; Hexham; Tarro; Thornton; Tomago; Woodberry,Hunter Valley exc Newcastle,0.0,207,False
+2323,"East Maitland, Metford, Ashtonfield +2 more",Ashtonfield; East Maitland; Metford; Mulbring; Tenambit,Hunter Valley exc Newcastle,0.0,255,False
+2324,"Raymond Terrace, Hawks Nest, Tea Gardens +9 more",Brandy Hill; Bundabah; Carrington; Hawks Nest; Heatherbrae; Karuah; Limeburners Creek; North Arm Cove; Pindimar; Raymond Terrace; Seaham; Tea Gardens,Hunter Valley exc Newcastle,0.0,279,False
+2325,"Cessnock, Aberdare, Bellbird +10 more",Aberdare; Abernethy; Bellbird; Bellbird Heights; Cessnock; Ellalong; Elrington; Kearsley; Kitchener; Millfield; Nulkaba; Paxton; Wollombi,Hunter Valley exc Newcastle,0.0,254,False
+2326,"Weston, Abermain, Neath",Abermain; Neath; Weston,Hunter Valley exc Newcastle,0.0,63,False
+2327,"Kurri Kurri, Pelaw Main, Stanford Merthyr",Kurri Kurri; Pelaw Main; Stanford Merthyr,Hunter Valley exc Newcastle,0.0,76,False
+2328,Denman,Denman,Hunter Valley exc Newcastle,0.0,18,False
+2329,"Merriwa, Cassilis, Uarbry",Cassilis; Merriwa; Uarbry,Hunter Valley exc Newcastle,0.0,19,False
+2330,"Singleton, Singleton Heights, Hunterview +11 more",Broke; Bulga; Camberwell; Darlington; Dunolly; Glenridding; Gowrie; Hunterview; Jerrys Plains; McDougalls Hill; Redbournberry; Singleton; Singleton Heights; Wattle Ponds,Hunter Valley exc Newcastle,0.0,170,False
+2331,Singleton Military Area,Singleton Military Area,Hunter Valley exc Newcastle,0.0,1,False
+2333,"Muswellbrook, Sandy Hollow, Gungal",Gungal; Muswellbrook; Sandy Hollow,Hunter Valley exc Newcastle,0.0,150,False
+2334,Greta,Greta,Hunter Valley exc Newcastle,0.0,26,False
+2335,"North Rothbury, Branxton, East Branxton +1 more",Branxton; East Branxton; Leconfield; North Rothbury,Hunter Valley exc Newcastle,0.0,51,False
+2336,Aberdeen,Aberdeen,Hunter Valley exc Newcastle,0.0,22,False
+2337,"Scone, Glenbawn, Gundy +5 more",Bunnan; Glenbawn; Gundy; Middle Brook; Moonan Flat; Parkville; Scone; Wingen,Hunter Valley exc Newcastle,0.0,77,False
+2338,"Murrurundi, Blandford, Ardglen",Ardglen; Blandford; Murrurundi,Hunter Valley exc Newcastle,0.0,15,False
+2339,Willow Tree,Willow Tree,New England and North West,0.0,3,False
+2340,"South Tamworth, West Tamworth, East Tamworth +17 more",Calala; Carroll; Daruka; East Tamworth; Hallsville; Hanging Rock; Hillvue; Kingswood; Moore Creek; Nemingha; North Tamworth; Nundle; Oxley Vale; Somerton; South Tamworth; Tamworth; Warral; West Tamworth; Westdale; Woolomin,New England and North West,0.0,463,False
+2341,Werris Creek,Werris Creek,New England and North West,0.0,19,False
+2342,Currabubula,Currabubula,New England and North West,0.0,2,False
+2343,"Quirindi, Wallabadah, Spring Ridge +2 more",Blackville; Caroona; Quirindi; Spring Ridge; Wallabadah,New England and North West,0.0,44,False
+2344,Duri,Duri,New England and North West,0.0,3,False
+2345,Attunga,Attunga,New England and North West,0.0,4,False
+2346,Manilla,Manilla,New England and North West,0.0,29,False
+2347,"Barraba, Upper Horton",Barraba; Upper Horton,New England and North West,0.0,22,False
+2350,"Armidale, Invergowrie, Hillgrove +1 more",Armidale; Hillgrove; Invergowrie; Saumarez Ponds,New England and North West,0.0,265,False
+2352,Kootingal,Kootingal,New England and North West,0.0,16,False
+2353,Moonbi,Moonbi,New England and North West,0.0,8,False
+2354,"Walcha, Woolbrook",Walcha; Woolbrook,New England and North West,0.0,35,False
+2355,Bendemeer,Bendemeer,New England and North West,0.0,4,False
+2356,Gwabegar,Gwabegar,New England and North West,0.0,2,False
+2357,"Coonabarabran, Ulamambri",Coonabarabran; Ulamambri,Far West and Orana,0.0,37,False
+2358,Uralla,Uralla,New England and North West,0.0,26,False
+2359,Bundarra,Bundarra,New England and North West,0.0,5,False
+2360,"Inverell, Gilgai, Mount Russell",Gilgai; Inverell; Mount Russell,New England and North West,0.0,110,False
+2361,"Ashford, Bonshaw",Ashford; Bonshaw,New England and North West,0.0,8,False
+2365,"Guyra, South Guyra, Glencoe +2 more",Ben Lomond; Black Mountain; Glencoe; Guyra; South Guyra,New England and North West,0.0,29,False
+2369,Tingha,Tingha,New England and North West,0.0,7,False
+2370,"Glen Innes, Dundee, Glen Elgin +1 more",Dundee; Glen Elgin; Glen Innes; Red Range,New England and North West,0.0,70,False
+2371,"Deepwater, Emmaville, Torrington",Deepwater; Emmaville; Torrington,New England and North West,0.0,14,False
+2372,"Tenterfield, Liston",Liston; Tenterfield,New England and North West,0.0,44,False
+2379,Mullaley,Mullaley,New England and North West,0.0,2,False
+2380,Gunnedah,Gunnedah,New England and North West,0.0,109,False
+2381,"Curlewis, Tambar Springs, Premer +1 more",Breeza; Curlewis; Premer; Tambar Springs,New England and North West,0.0,11,False
+2382,Boggabri,Boggabri,New England and North West,0.0,12,False
+2386,Burren Junction,Burren Junction,Far West and Orana,0.0,3,False
+2387,Rowena,Rowena,Far West and Orana,0.0,1,False
+2388,"Wee Waa, Pilliga",Pilliga; Wee Waa,New England and North West,0.0,27,False
+2390,"Narrabri, Baan Baa",Baan Baa; Narrabri,New England and North West,0.0,73,False
+2395,Binnaway,Binnaway,Far West and Orana,0.0,8,False
+2396,Baradine,Baradine,Far West and Orana,0.0,10,False
+2397,Bellata,Bellata,New England and North West,0.0,3,False
+2399,"Pallamallawa, Biniguy",Biniguy; Pallamallawa,New England and North West,0.0,4,False
+2400,"Moree, Ashley",Ashley; Moree,New England and North West,0.0,95,False
+2401,Gravesend,Gravesend,New England and North West,0.0,2,False
+2402,"Warialda, Warialda Rail",Warialda; Warialda Rail,New England and North West,0.0,21,False
+2403,Delungra,Delungra,New England and North West,0.0,5,False
+2404,Bingara,Bingara,New England and North West,0.0,23,False
+2405,"Boomi, Garah",Boomi; Garah,New England and North West,0.0,6,False
+2406,"Mungindi, Weemelah",Mungindi; Weemelah,New England and North West,0.0,14,False
+2408,North Star,North Star,New England and North West,0.0,2,False
+2409,Boggabilla,Boggabilla,New England and North West,0.0,7,False
+2410,Yetman,Yetman,New England and North West,0.0,2,False
+2411,Croppa Creek,Croppa Creek,New England and North West,0.0,1,False
+2415,Stroud Road,Stroud Road,Mid North Coast,0.0,1,False
+2420,"Dungog, Martins Creek, Bendolba +2 more",Bendolba; Dungog; Martins Creek; Sugarloaf; Tabbil Creek,Hunter Valley exc Newcastle,0.0,33,False
+2421,"Paterson, Vacy",Paterson; Vacy,Hunter Valley exc Newcastle,0.0,14,False
+2422,"Gloucester, Barrington, Bundook +4 more",Barrington; Bundook; Copeland; Forbesdale; Gloucester; Stratford; Wards River,Mid North Coast,0.0,48,False
+2423,"Bulahdelah, Coolongolook, Nerong +2 more",Bulahdelah; Bungwahl; Coolongolook; Nerong; Seal Rocks,Mid North Coast,0.0,24,False
+2424,Mount George,Mount George,Mid North Coast,0.0,1,False
+2425,"Stroud, The Branch, Allworth +1 more",Allworth; Booral; Stroud; The Branch,Mid North Coast,0.0,13,False
+2426,Coopernook,Coopernook,Mid North Coast,0.0,3,False
+2427,"Harrington, Crowdy Head",Crowdy Head; Harrington,Mid North Coast,0.0,46,False
+2428,"Forster, Tuncurry, Coomba Park +7 more",Blueys Beach; Boomerang Beach; Coomba Bay; Coomba Park; Elizabeth Beach; Forster; Green Point; Smiths Lake; Tarbuck Bay; Tuncurry,Mid North Coast,0.0,386,False
+2429,"Wingham, Comboyne, Krambach +1 more",Comboyne; Elands; Krambach; Wingham,Mid North Coast,0.0,63,False
+2430,"Taree, Old Bar, Cundletown +15 more",Black Head; Croki; Cundletown; Diamond Beach; Failford; Hallidays Point; Lansdowne; Manning Point; Old Bar; Pampoolah; Purfleet; Rainbow Flat; Red Head; Tallwoods Village; Taree; Taree South; Tinonee; Wallabi Point,Mid North Coast,0.0,384,False
+2431,"South West Rocks, Arakoon, Jerseyville",Arakoon; Jerseyville; South West Rocks,Mid North Coast,0.0,81,False
+2439,"Kendall, Kew",Kendall; Kew,Mid North Coast,0.0,21,False
+2440,"West Kempsey, South Kempsey, Crescent Head +12 more",Aldavilla; Bellbrook; Crescent Head; East Kempsey; Frederickton; Gladstone; Greenhill; Hat Head; Kempsey; Kinchela; Smithtown; South Kempsey; West Kempsey; Willawarrin; Yarravel,Mid North Coast,0.0,161,False
+2441,"Stuarts Point, Telegraph Point, Eungai Rail +3 more",Allgomera; Eungai Creek; Eungai Rail; Fishermans Reach; Stuarts Point; Telegraph Point,Mid North Coast,0.0,23,False
+2443,"Laurieton, North Haven, Lakewood +6 more",Camden Head; Deauville; Dunbogan; Johns River; Lakewood; Laurieton; Moorland; North Haven; West Haven,Mid North Coast,0.0,104,False
+2444,"Port Macquarie, Thrumster, North Shore +1 more",North Shore; Port Macquarie; Riverside; Thrumster,Mid North Coast,0.0,593,False
+2445,"Lake Cathie, Bonny Hills",Bonny Hills; Lake Cathie,Mid North Coast,0.0,76,False
+2446,"Wauchope, King Creek, Beechwood +3 more",Beechwood; Crosslands; King Creek; Long Flat; Wauchope; Yippin Creek,Mid North Coast,0.0,99,False
+2447,"Macksville, Scotts Head, North Macksville +2 more",Gumma; Macksville; North Macksville; Scotts Head; Taylors Arm,Mid North Coast,0.0,66,False
+2448,"Nambucca Heads, Valla Beach, Hyland Park",Hyland Park; Nambucca Heads; Valla Beach,Mid North Coast,0.0,109,False
+2449,"Bowraville, South Arm",Bowraville; South Arm,Mid North Coast,0.0,11,False
+2450,"Coffs Harbour, Sapphire Beach, Korora +9 more",Boambee; Bonville; Coffs Harbour; Coramba; Glenreagh; Korora; Lowanna; Moonee Beach; Nana Glen; North Boambee Valley; Sapphire Beach; Ulong,Coffs Harbour - Grafton,0.0,428,False
+2452,"Toormina, Sawtell, Boambee East",Boambee East; Sawtell; Toormina,Coffs Harbour - Grafton,0.0,173,False
+2453,"Dorrigo, Ebor, North Dorrigo +2 more",Deer Vale; Dorrigo; Dundurrabin; Ebor; North Dorrigo,Coffs Harbour - Grafton,0.0,24,False
+2454,"Bellingen, Repton, Mylestom +2 more",Bellingen; Fernmount; Mylestom; Raleigh; Repton,Coffs Harbour - Grafton,0.0,56,False
+2455,Urunga,Urunga,Coffs Harbour - Grafton,0.0,44,False
+2456,"Woolgoolga, Sandy Beach, Emerald Beach +6 more",Arrawarra; Arrawarra Headland; Corindi Beach; Emerald Beach; Mullaway; Red Rock; Safety Beach; Sandy Beach; Woolgoolga,Coffs Harbour - Grafton,0.0,165,False
+2460,"Grafton, South Grafton, Lawrence +15 more",Baryulgil; Brushgrove; Clarenza; Copmanhurst; Coutts Crossing; Cowper; Eatonsville; Grafton; Great Marlow; Junction Hill; Koolkhan; Lawrence; Nymboida; Rushforth; Seelands; South Grafton; Waterview; Waterview Heights,Coffs Harbour - Grafton,0.0,259,False
+2462,"Wooli, Minnie Water, Ulmarra +2 more",Diggers Camp; Minnie Water; Tucabia; Ulmarra; Wooli,Coffs Harbour - Grafton,0.0,26,False
+2463,"Maclean, Gulmarrad, Townsend +7 more",Ashby; Ashby Heights; Brooms Head; Gulmarrad; Ilarwill; James Creek; Maclean; Palmers Island; Sandon; Townsend,Coffs Harbour - Grafton,0.0,80,False
+2464,"Yamba, Wooloweyah, Angourie",Angourie; Wooloweyah; Yamba,Coffs Harbour - Grafton,0.0,97,False
+2465,Harwood,Harwood,Coffs Harbour - Grafton,0.0,4,False
+2466,Iluka,Iluka,Coffs Harbour - Grafton,0.0,30,False
+2469,"Woombah, Bonalbo, Tabulam +5 more",Bonalbo; Chatsworth; Drake Village; Mallanganee; Old Bonalbo; Rappville; Tabulam; Woombah,Richmond - Tweed,0.0,29,False
+2470,"Casino, Fairy Hill, North Casino +1 more",Casino; Fairy Hill; North Casino; Spring Grove,Richmond - Tweed,0.0,134,False
+2471,"Coraki, Tatham, East Coraki +1 more",Coraki; East Coraki; North Woodburn; Tatham,Richmond - Tweed,0.0,23,False
+2472,"Woodburn, Broadwater, Rileys Hill",Broadwater; Rileys Hill; Woodburn,Richmond - Tweed,0.0,27,False
+2473,"Evans Head, Doonbah",Doonbah; Evans Head,Richmond - Tweed,0.0,49,False
+2474,"Kyogle, Geneva, Wiangaree +1 more",Geneva; Kyogle; New Park; Wiangaree,Richmond - Tweed,0.0,41,False
+2475,Urbenville,Urbenville,New England and North West,0.0,4,False
+2476,"Woodenbong, Muli Muli, Legume",Legume; Muli Muli; Woodenbong,Richmond - Tweed,0.0,6,False
+2477,"Alstonville, Wollongbar, Wardell +2 more",Alstonville; Cabbage Tree Island; East Wardell; Wardell; Wollongbar,Richmond - Tweed,0.0,94,False
+2478,"Ballina, Lennox Head, East Ballina +4 more",Ballina; Cumbalum; East Ballina; Lennox Head; Skennars Head; Tintenbar; West Ballina,Richmond - Tweed,0.0,344,False
+2479,"Bangalow, Newrybar",Bangalow; Newrybar,Richmond - Tweed,0.0,22,False
+2480,"Goonellabah, East Lismore, Lismore +17 more",Bexhill; Caniaba; Chilcotts Grass; Clunes; Dunoon; East Lismore; Federal; Girards Hill; Goonellabah; Howards Grass; Lismore; Lismore Heights; Loftville; Modanville; Nimbin; North Lismore; Richmond Hill; South Lismore; The Channon; Wyrallah,Richmond - Tweed,0.0,339,False
+2481,"Byron Bay, Suffolk Park, Myocum +1 more",Byron Bay; Ewingsdale; Myocum; Suffolk Park,Richmond - Tweed,0.0,140,False
+2482,"Mullumbimby, Mullumbimby Creek, Wilsons Creek",Mullumbimby; Mullumbimby Creek; Wilsons Creek,Richmond - Tweed,0.0,41,False
+2483,"Ocean Shores, Brunswick Heads, South Golden Beach +4 more",Brunswick Heads; Burringbar; Mooball; New Brighton; Ocean Shores; South Golden Beach; Upper Burringbar,Richmond - Tweed,0.0,105,False
+2484,"Murwillumbah, South Murwillumbah, Bray Park +9 more",Bray Park; Chillingham; Condong; Dunbible; Kielvale; Murwillumbah; Nunderi; Smiths Creek; South Murwillumbah; Stokers Siding; Tyalgum; Uki,Richmond - Tweed,0.0,132,False
+2485,"Tweed Heads, Tweed Heads West",Tweed Heads; Tweed Heads West,Richmond - Tweed,0.0,176,False
+2486,"Banora Point, Tweed Heads South, Bilambil Heights +2 more",Banora Point; Bilambil; Bilambil Heights; Terranora; Tweed Heads South,Richmond - Tweed,0.0,320,False
+2487,"Kingscliff, Casuarina, Chinderah +2 more",Casuarina; Chinderah; Cudgen; Fingal Head; Kingscliff,Richmond - Tweed,0.0,151,False
+2488,"Bogangar, Cabarita Beach, Tanglewood",Bogangar; Cabarita Beach; Tanglewood,Richmond - Tweed,0.0,43,False
+2489,"Pottsville, Hastings Point",Hastings Point; Pottsville,Richmond - Tweed,0.0,76,False
+2490,Tumbulgum,Tumbulgum,Richmond - Tweed,0.0,4,False
+2500,"Wollongong, West Wollongong, Keiraville +7 more",Coniston; Gwynneville; Keiraville; Mangerton; Mount Keira; Mount Saint Thomas; North Wollongong; Spring Hill; West Wollongong; Wollongong,Illawarra,0.0,474,False
+2502,"Warrawong, Lake Heights, Primbee +1 more",Cringila; Lake Heights; Primbee; Warrawong,Illawarra,0.0,136,False
+2505,Port Kembla,Port Kembla,Illawarra,0.0,58,False
+2506,Berkeley,Berkeley,Illawarra,0.0,78,False
+2508,"Helensburgh, Stanwell Park, Stanwell Tops +2 more",Coalcliff; Helensburgh; Otford; Stanwell Park; Stanwell Tops,Illawarra,0.0,79,False
+2515,"Thirroul, Austinmer, Coledale +3 more",Austinmer; Clifton; Coledale; Scarborough; Thirroul; Wombarra,Illawarra,0.0,119,False
+2516,Bulli,Bulli,Illawarra,0.0,62,False
+2517,"Woonona, Russell Vale",Russell Vale; Woonona,Illawarra,0.0,141,False
+2518,"Corrimal, East Corrimal, Towradgi +2 more",Bellambi; Corrimal; East Corrimal; Tarrawanna; Towradgi,Illawarra,0.0,224,False
+2519,"Fairy Meadow, Balgownie, Mount Ousley +2 more",Balgownie; Fairy Meadow; Fernhill; Mount Ousley; Mount Pleasant,Illawarra,0.0,183,False
+2525,Figtree,Figtree,Illawarra,0.0,112,False
+2526,"Unanderra, Cordeaux Heights, Farmborough Heights +2 more",Cordeaux Heights; Farmborough Heights; Kembla Grange; Mount Kembla; Unanderra,Illawarra,0.0,164,False
+2527,"Albion Park, Albion Park Rail, Calderwood +1 more",Albion Park; Albion Park Rail; Calderwood; Tullimbar,Illawarra,0.0,226,False
+2528,"Warilla, Barrack Heights, Mount Warrigal +3 more",Barrack Heights; Barrack Point; Lake Illawarra; Mount Warrigal; Warilla; Windang,Illawarra,0.0,251,False
+2529,"Shell Cove, Flinders, Oak Flats +4 more",Blackbutt; Dunmore; Flinders; Oak Flats; Shell Cove; Shellharbour; Shellharbour City Centre,Illawarra,0.0,257,False
+2530,"Dapto, Horsley, Kanahooka +5 more",Avondale; Brownsville; Dapto; Haywards Bay; Horsley; Kanahooka; Koonawarra; Wongawilli,Illawarra,0.0,338,False
+2533,"Kiama, Kiama Downs, Jamberoo +3 more",Bombo; Jamberoo; Kiama; Kiama Downs; Kiama Heights; Minnamurra,Illawarra,0.0,161,False
+2534,"Gerringong, Gerroa, Werri Beach",Gerringong; Gerroa; Werri Beach,Illawarra,0.0,60,False
+2535,"Shoalhaven Heads, Berry",Berry; Shoalhaven Heads,Southern Highlands and Shoalhaven,0.0,63,False
+2536,"Malua Bay, Batehaven, Surf Beach +17 more",Batehaven; Batemans Bay; Benandarah; Catalina; Denhams Beach; Depot Beach; Durras North; Guerilla Bay; Lilli Pilli; Long Beach; Maloneys Beach; Malua Bay; Mogo; Nelligen; North Batemans Bay; Rosedale; South Durras; Sunshine Bay; Surf Beach; Surfside,Capital Region,0.0,302,False
+2537,"Tuross Head, Moruya, Broulee +6 more",Broulee; Congo; Meringo; Moruya; Moruya Heads; Mossy Point; Tomakin; Turlinjah; Tuross Head,Capital Region,0.0,174,False
+2538,"Milton, Woodburn",Milton; Woodburn,Southern Highlands and Shoalhaven,0.0,13,False
+2539,"Ulladulla, Mollymook Beach, Burrill Lake +14 more",Bawley Point; Bendalong; Berringer Lake; Burrill Lake; Conjola Park; Cunjurong Point; Dolphin Point; Fishermans Paradise; Kings Point; Kioloa; Lake Conjola; Lake Tabourie; Manyana; Mollymook; Mollymook Beach; Narrawallee; Ulladulla,Southern Highlands and Shoalhaven,0.0,295,False
+2540,"Sanctuary Point, Vincentia, Sussex Inlet +31 more",Basin View; Berrara; Callala Bay; Callala Beach; Cambewarra Village; Cudmirrah; Culburra Beach; Currarong; Erowal Bay; Falls Creek; Greenwell Point; Huskisson; Hyams Beach; Jerrawangala; Kinghorne; Meroo Meadow; Myola; Nowra Hill; Old Erowal Bay; Orient Point; Sanctuary Point; St Georges Basin; Sussex Inlet; Swanhaven; Tapitallee; Terara; Tomerong; Vincentia; Wandandian; Wollumboola; Woollamia; Worrigee; Worrowing Heights; Wrights Beach,Southern Highlands and Shoalhaven,0.0,578,False
+2541,"Nowra, Bomaderry, North Nowra +3 more",Bangalee; Bomaderry; North Nowra; Nowra; South Nowra; West Nowra,Southern Highlands and Shoalhaven,0.0,284,False
+2545,"Bodalla, Potato Point",Bodalla; Potato Point,Capital Region,0.0,11,False
+2546,"Narooma, Bermagui, Dalmeny +7 more",Akolele; Barragga Bay; Bermagui; Central Tilba; Dalmeny; Kianga; Mystery Bay; Narooma; North Narooma; Wallaga Lake,Capital Region,0.0,135,False
+2548,"Merimbula, Tura Beach, Berrambool +1 more",Berrambool; Merimbula; Mirador; Tura Beach,Capital Region,0.0,125,False
+2549,"Pambula, Pambula Beach, South Pambula +3 more",Broadwater; Greigs Flat; Millingandi; Pambula; Pambula Beach; South Pambula,Capital Region,0.0,36,False
+2550,"Bega, Tathra, Wolumla +13 more",Bega; Bemboka; Burragate; Candelo; Cobargo; Coopers Gully; Kalaru; Mogareeka; Quaama; Tarraganda; Tathra; Towamba; Wallagoot; Wapengo; Wolumla; Wyndham,Capital Region,0.0,140,False
+2551,"Eden, Wonboyn, Boydtown",Boydtown; Eden; Wonboyn,Capital Region,0.0,56,False
+2555,Badgerys Creek,Badgerys Creek,Sydney - South West,1.0,1,True
+2556,Bringelly,Bringelly,Sydney - South West,1.0,20,True
+2557,"Gregory Hills, Gledswood Hills, Catherine Field +1 more",Catherine Field; Gledswood Hills; Gregory Hills; Rossmore,Sydney - South West,1.0,146,True
+2558,"Eagle Vale, Kearns, Eschol Park",Eagle Vale; Eschol Park; Kearns,Sydney - Outer South West,1.0,91,True
+2559,"Claymore, Blairmount",Blairmount; Claymore,Sydney - Outer South West,1.0,26,True
+2560,"Campbelltown, Leumeah, Bradbury +12 more",Airds; Ambarvale; Appin; Blair Athol; Bradbury; Campbelltown; Englorie Park; Gilead; Glen Alpine; Kentlyn; Leumeah; Rosemeadow; Ruse; St Helens Park; Woodbine,Sydney - Outer South West,1.0,685,True
+2563,Menangle Park,Menangle Park,Sydney - Outer South West,1.0,2,True
+2564,"Macquarie Fields, Long Point",Long Point; Macquarie Fields,Sydney - Outer South West,1.0,126,True
+2565,"Ingleburn, Denham Court, Bardia +1 more",Bardia; Denham Court; Ingleburn; Macquarie Links,Sydney - Outer South West,1.0,257,True
+2566,"Minto, Raby, St Andrews +2 more",Bow Bowing; Minto; Raby; St Andrews; Varroville,Sydney - Outer South West,1.0,223,True
+2567,"Harrington Park, Mount Annan, Narellan Vale +2 more",Currans Hill; Harrington Park; Mount Annan; Narellan; Narellan Vale,Sydney - Outer South West,1.0,336,True
+2568,Menangle,Menangle,Sydney - Outer South West,1.0,5,True
+2569,Douglas Park,Douglas Park,Sydney - Outer South West,1.0,11,True
+2570,"Oran Park, Spring Farm, Elderslie +13 more",Belimbla Park; Camden; Camden Park; Camden South; Cobbitty; Elderslie; Ellis Lane; Grasmere; Kirkham; Mount Hunter; Nattai; Oakdale; Oran Park; Spring Farm; The Oaks; Werombi,Sydney - Outer South West,1.0,457,True
+2571,"Picton, Wilton, Buxton +2 more",Balmoral; Buxton; Couridjah; Picton; Wilton,Sydney - Outer South West,0.97,100,True
+2572,Thirlmere,Thirlmere,Sydney - Outer South West,1.0,37,True
+2573,Tahmoor,Tahmoor,Sydney - Outer South West,1.0,54,True
+2574,"Bargo, Yanderra",Bargo; Yanderra,Sydney - Outer South West,1.0,34,True
+2575,"Mittagong, Hill Top, Renwick +7 more",Aylmerton; Balaclava; Braemar; Colo Vale; Hill Top; Mittagong; Renwick; Welby; Willow Vale; Yerrinbool,Southern Highlands and Shoalhaven,0.0,173,False
+2576,"Bowral, Burradoo",Bowral; Burradoo,Southern Highlands and Shoalhaven,0.0,160,False
+2577,"Moss Vale, Robertson, Berrima +5 more",Berrima; Burrawang; Fitzroy Falls; Kangaroo Valley; Medway; Moss Vale; New Berrima; Robertson,Southern Highlands and Shoalhaven,0.0,135,False
+2578,Bundanoon,Bundanoon,Southern Highlands and Shoalhaven,0.0,34,False
+2579,"Marulan, Exeter, Wingello +1 more",Exeter; Marulan; Tallong; Wingello,Capital Region,0.0,24,False
+2580,"Goulburn, Run-o-Waters, Taralga +2 more",Bungonia; Goulburn; Run-o-Waters; Tarago; Taralga,Capital Region,0.0,278,False
+2581,"Gunning, Collector, Dalton",Collector; Dalton; Gunning,Capital Region,0.0,13,False
+2582,"Yass, Murrumbateman, Bowning +2 more",Bookham; Bowning; Manton; Murrumbateman; Yass,Capital Region,0.0,102,False
+2583,"Crookwell, Bigga, Grabben Gullen +4 more",Bigga; Binda; Crookwell; Grabben Gullen; Laggan; Rugby; Tuena,Capital Region,0.0,38,False
+2584,Binalong,Binalong,Capital Region,0.0,6,False
+2585,Galong,Galong,Capital Region,0.0,3,False
+2586,"Boorowa, Murringo, Rye Park +1 more",Boorowa; Murringo; Reids Flat; Rye Park,Capital Region,0.0,22,False
+2587,"Harden, Wombat",Harden; Wombat,Capital Region,0.0,33,False
+2588,Wallendbeen,Wallendbeen,Riverina,0.0,4,False
+2590,"Cootamundra, Illabo, Bethungra",Bethungra; Cootamundra; Illabo,Riverina,0.0,78,False
+2594,"Young, Monteagle, Bribbaree +1 more",Bribbaree; Burrangong; Monteagle; Young,Capital Region,0.0,106,False
+2619,Jerrabomberra,Jerrabomberra,Capital Region,0.0,81,False
+2620,"Karabar, Queanbeyan, Googong +10 more",Carwoola; Crestwood; Googong; Greenleigh; Gundaroo; Karabar; Michelago; Queanbeyan; Queanbeyan East; Queanbeyan West; Royalla; Sutton; The Ridgeway,Capital Region,0.0,399,False
+2621,Bungendore,Bungendore,Capital Region,0.0,36,False
+2622,"Braidwood, Majors Creek",Braidwood; Majors Creek,Capital Region,0.0,22,False
+2623,Captains Flat,Captains Flat,Capital Region,0.0,7,False
+2624,Smiggin Holes,Smiggin Holes,Capital Region,0.0,1,False
+2625,Thredbo,Thredbo,Capital Region,0.0,2,False
+2626,Bredbo,Bredbo,Capital Region,0.0,2,False
+2627,"Jindabyne, East Jindabyne, Moonbah +2 more",Crackenback; East Jindabyne; Jindabyne; Kalkite; Moonbah,Capital Region,0.0,66,False
+2628,"Berridale, Eucumbene, Dalgety",Berridale; Dalgety; Eucumbene,Capital Region,0.0,16,False
+2629,"Adaminaby, Anglers Reach, Old Adaminaby +1 more",Adaminaby; Anglers Reach; Cabramurra; Old Adaminaby,Capital Region,0.0,15,False
+2630,"Cooma, Numeralla, Bunyan",Bunyan; Cooma; Numeralla,Capital Region,0.0,86,False
+2631,Nimmitabel,Nimmitabel,Capital Region,0.0,4,False
+2632,"Bombala, Bibbenluke, Mount Darragh +1 more",Bibbenluke; Bombala; Cathcart; Mount Darragh,Capital Region,0.0,23,False
+2633,Delegate,Delegate,Capital Region,0.0,6,False
+2640,"East Albury, North Albury, Thurgoona +6 more",Albury; East Albury; Glenroy; North Albury; South Albury; Table Top; Thurgoona; West Albury; Wirlinga,Murray,0.0,457,False
+2641,"Lavington, Springdale Heights, Hamilton Valley",Hamilton Valley; Lavington; Springdale Heights,Murray,0.0,193,False
+2642,"Jindera, Gerogery, Khancoban +4 more",Brocklesby; Burrumbuttock; Gerogery; Jindera; Khancoban; Rand; Yerong Creek,Murray,0.0,38,False
+2643,Howlong,Howlong,Murray,0.0,32,False
+2644,"Holbrook, Woomargama",Holbrook; Woomargama,Murray,0.0,22,False
+2645,Urana,Urana,Murray,0.0,9,False
+2646,"Corowa, Oaklands, Balldale +1 more",Balldale; Corowa; Daysdale; Oaklands,Murray,0.0,78,False
+2647,Mulwala,Mulwala,Murray,0.0,35,False
+2648,"Wentworth, Pomona, Curlwaa +1 more",Curlwaa; Pomona; Pooncarie; Wentworth,Murray,0.0,26,False
+2650,"Wagga Wagga, Kooringal, Lake Albert +19 more",Ashmont; Boorooma; Bourkelands; Cartwrights Hill; Collingullie; Currawarna; East Wagga Wagga; Estella; Glenfield Park; Gobbagombalin; Kooringal; Lake Albert; Lloyd; Mount Austin; North Wagga Wagga; Oura; San Isidore; Springvale; Tatton; Tolland; Turvey Park; Wagga Wagga,Riverina,0.0,690,False
+2651,Forest Hill,Forest Hill,Riverina,0.0,23,False
+2652,"Uranquinty, Goolgowi, Grong Grong +10 more",Boree Creek; Goolgowi; Grong Grong; Humula; Ladysmith; Mangoplah; Marrar; Matong; Merriwagga; Old Junee; Rosewood; Tarcutta; Uranquinty,Riverina,0.0,50,False
+2653,"Tumbarumba, Mannus",Mannus; Tumbarumba,Riverina,0.0,25,False
+2655,The Rock,The Rock,Riverina,0.0,12,False
+2656,"Lockhart, Milbrulong",Lockhart; Milbrulong,Riverina,0.0,15,False
+2658,Henty,Henty,Murray,0.0,14,False
+2659,Walla Walla,Walla Walla,Murray,0.0,8,False
+2660,"Culcairn, Morven",Culcairn; Morven,Murray,0.0,16,False
+2661,Kapooka,Kapooka,Riverina,0.0,1,False
+2663,Junee,Junee,Riverina,0.0,48,False
+2665,"Ardlethan, Ariah Park, Barellan +3 more",Ardlethan; Ariah Park; Barellan; Beckom; Kamarah; Mirrool,Riverina,0.0,25,False
+2666,"Temora, Reefton, Springdale",Reefton; Springdale; Temora,Riverina,0.0,56,False
+2668,Barmedman,Barmedman,Central West,0.0,7,False
+2669,"Ungarie, Weethalle, Tullibigeal +3 more",Kikoira; Naradhan; Tallimba; Tullibigeal; Ungarie; Weethalle,Central West,0.0,16,False
+2671,"West Wyalong, Wyalong, Burcher",Burcher; West Wyalong; Wyalong,Central West,0.0,38,False
+2672,"Lake Cargelligo, Curlew Waters, Murrin Bridge",Curlew Waters; Lake Cargelligo; Murrin Bridge,Central West,0.0,19,False
+2675,Hillston,Hillston,Riverina,0.0,18,False
+2680,"Griffith, Yoogali, Lake Wyangan +5 more",Beelbangera; Bilbul; Griffith; Hanwood; Lake Wyangan; Nericon; Tharbogang; Yoogali,Riverina,0.0,207,False
+2681,Yenda,Yenda,Riverina,0.0,14,False
+2700,"Narrandera, Gillenbah, Morundah",Gillenbah; Morundah; Narrandera,Riverina,0.0,64,False
+2701,Coolamon,Coolamon,Riverina,0.0,19,False
+2702,Ganmain,Ganmain,Riverina,0.0,12,False
+2703,Yanco,Yanco,Riverina,0.0,6,False
+2705,"Leeton, Whitton, Corbie Hill +1 more",Corbie Hill; Leeton; Murrami; Whitton,Riverina,0.0,94,False
+2706,Darlington Point,Darlington Point,Riverina,0.0,13,False
+2707,Coleambally,Coleambally,Riverina,0.0,9,False
+2710,"Deniliquin, Mathoura, Wakool +2 more",Conargo; Deniliquin; Mathoura; Wakool; Wanganella,Murray,0.0,109,False
+2711,"Hay, Hay South, Carrathool +2 more",Booligal; Carrathool; Hay; Hay South; Maude,Murray,0.0,35,False
+2712,Berrigan,Berrigan,Murray,0.0,18,False
+2713,Finley,Finley,Murray,0.0,30,False
+2714,Tocumwal,Tocumwal,Murray,0.0,37,False
+2715,Balranald,Balranald,Murray,0.0,15,False
+2716,Jerilderie,Jerilderie,Murray,0.0,14,False
+2717,"Dareton, Coomealla",Coomealla; Dareton,Murray,0.0,9,False
+2720,"Tumut, Talbingo",Talbingo; Tumut,Riverina,0.0,88,False
+2721,Quandialla,Quandialla,Central West,0.0,3,False
+2722,"Gundagai, South Gundagai, Muttama +2 more",Brungle; Gundagai; Muttama; Nangus; South Gundagai,Riverina,0.0,36,False
+2725,Stockinbingal,Stockinbingal,Riverina,0.0,5,False
+2726,Jugiong,Jugiong,Capital Region,0.0,2,False
+2727,Coolac,Coolac,Riverina,0.0,1,False
+2729,Adelong,Adelong,Riverina,0.0,16,False
+2730,Batlow,Batlow,Riverina,0.0,12,False
+2731,"Moama, Womboota, Bunnaloo",Bunnaloo; Moama; Womboota,Murray,0.0,70,False
+2732,Barham,Barham,Murray,0.0,24,False
+2733,Moulamein,Moulamein,Murray,0.0,6,False
+2734,Murray Downs,Murray Downs,Murray,0.0,2,False
+2735,Koraleigh,Koraleigh,Murray,0.0,1,False
+2736,Tooleybuc,Tooleybuc,Murray,0.0,3,False
+2737,Euston,Euston,Murray,0.0,5,False
+2738,Gol Gol,Gol Gol,Murray,0.0,18,False
+2739,Buronga,Buronga,Murray,0.0,15,False
+2745,"Glenmore Park, Wallacia, Luddenham +2 more",Glenmore Park; Luddenham; Mulgoa; Regentville; Wallacia,Sydney - Outer West and Blue Mountains,1.0,239,True
+2747,"Kingswood, Jordan Springs, Cambridge Park +7 more",Caddens; Cambridge Gardens; Cambridge Park; Claremont Meadows; Jordan Springs; Kingswood; Llandilo; Werrington; Werrington County; Werrington Downs,Sydney - Outer West and Blue Mountains,1.0,448,True
+2748,Orchard Hills,Orchard Hills,Sydney - Outer West and Blue Mountains,1.0,6,True
+2749,"Cranebrook, Castlereagh",Castlereagh; Cranebrook,Sydney - Outer West and Blue Mountains,1.0,139,True
+2750,"Penrith, South Penrith, Emu Plains +3 more",Emu Heights; Emu Plains; Jamisontown; Leonay; Penrith; South Penrith,Sydney - Outer West and Blue Mountains,1.0,456,True
+2752,"Silverdale, Warragamba",Silverdale; Warragamba,Sydney - Outer West and Blue Mountains,1.0,39,True
+2753,"Richmond, Hobartville, Bowen Mountain +4 more",Agnes Banks; Bowen Mountain; Grose Vale; Hobartville; Londonderry; Richmond; Yarramundi,Sydney - Outer West and Blue Mountains,1.0,120,True
+2754,"North Richmond, The Slopes",North Richmond; The Slopes,Sydney - Outer West and Blue Mountains,1.0,61,True
+2756,"Bligh Park, South Windsor, Pitt Town +11 more",Bligh Park; Cattai; Clarendon; Colo Heights; Cumberland Reach; Ebenezer; Freemans Reach; Glossodia; McGraths Hill; Pitt Town; South Windsor; Wilberforce; Windsor; Windsor Downs,Sydney - Outer West and Blue Mountains,1.0,255,True
+2757,Kurmond,Kurmond,Sydney - Baulkham Hills and Hawkesbury,1.0,4,True
+2758,"Kurrajong, Kurrajong Heights, Blaxlands Ridge +1 more",Bilpin; Blaxlands Ridge; Kurrajong; Kurrajong Heights,Sydney - Baulkham Hills and Hawkesbury,1.0,24,True
+2759,"St Clair, Erskine Park",Erskine Park; St Clair,Sydney - Outer West and Blue Mountains,1.0,202,True
+2760,"St Marys, Colyton, Ropes Crossing +2 more",Colyton; North St Marys; Oxley Park; Ropes Crossing; St Marys,Sydney - Outer West and Blue Mountains,1.0,315,True
+2761,"Plumpton, Oakhurst, Glendenning +3 more",Colebee; Dean Park; Glendenning; Hassall Grove; Oakhurst; Plumpton,Sydney - Blacktown,1.0,235,True
+2762,"Schofields, Tallawong",Schofields; Tallawong,Sydney - Blacktown,1.0,129,True
+2763,"Quakers Hill, Acacia Gardens, Nirimba Fields",Acacia Gardens; Nirimba Fields; Quakers Hill,Sydney - Blacktown,1.0,245,True
+2765,"Marsden Park, Box Hill, Riverstone +9 more",Angus; Berkshire Park; Box Hill; Gables; Grantham Farm; Maraylya; Marsden Park; Melonba; Nelson; Oakville; Riverstone; Vineyard,Sydney - Blacktown,1.0,314,True
+2766,"Rooty Hill, Eastern Creek",Eastern Creek; Rooty Hill,Sydney - Blacktown,1.0,120,True
+2767,"Doonside, Woodcroft, Bungarribee",Bungarribee; Doonside; Woodcroft,Sydney - Blacktown,1.0,187,True
+2768,"Glenwood, Stanhope Gardens, Parklea",Glenwood; Parklea; Stanhope Gardens,Sydney - Blacktown,1.0,192,True
+2769,The Ponds,The Ponds,Sydney - Blacktown,1.0,110,True
+2770,"Mount Druitt, Whalan, Hebersham +9 more",Bidwill; Blackett; Dharruk; Emerton; Hebersham; Lethbridge Park; Minchinbury; Mount Druitt; Shalvey; Tregear; Whalan; Willmot,Sydney - Blacktown,1.0,472,True
+2773,"Glenbrook, Lapstone",Glenbrook; Lapstone,Sydney - Outer West and Blue Mountains,1.0,52,True
+2774,"Blaxland, Mount Riverview, Warrimoo +1 more",Blaxland; Glenbrook; Mount Riverview; Warrimoo,Sydney - Outer West and Blue Mountains,1.0,119,True
+2775,"Spencer, Lower Macdonald, Gunderman +4 more",Gunderman; Leets Vale; Lower Macdonald; Marlow; Spencer; St Albans; Wisemans Ferry,Central Coast,1.0,17,True
+2776,Faulconbridge,Faulconbridge,Sydney - Outer West and Blue Mountains,1.0,39,True
+2777,"Springwood, Winmalee, Valley Heights +3 more",Hawkesbury Heights; Springwood; Sun Valley; Valley Heights; Winmalee; Yellow Rock,Sydney - Outer West and Blue Mountains,1.0,161,True
+2778,"Woodford, Linden",Linden; Woodford,Sydney - Outer West and Blue Mountains,1.0,25,True
+2779,Hazelbrook,Hazelbrook,Sydney - Outer West and Blue Mountains,1.0,52,True
+2780,"Katoomba, Leura, Medlow Bath",Katoomba; Leura; Medlow Bath,Sydney - Outer West and Blue Mountains,1.0,221,True
+2782,Wentworth Falls,Wentworth Falls,Sydney - Outer West and Blue Mountains,1.0,78,True
+2783,Lawson,Lawson,Sydney - Outer West and Blue Mountains,1.0,30,True
+2784,Bullaburra,Bullaburra,Sydney - Outer West and Blue Mountains,1.0,17,True
+2785,Blackheath,Blackheath,Sydney - Outer West and Blue Mountains,1.0,72,True
+2786,Mount Victoria,Mount Victoria,Sydney - Outer West and Blue Mountains,1.0,18,True
+2787,"Oberon, Blue Mountains National Park, Yerranderie +2 more",Black Springs; Blue Mountains National Park; Gurnang; Oberon; Yerranderie,Central West,0.192,52,False
+2790,"Lithgow, Bowenfels, South Bowenfels +19 more",Bowenfels; Clarence; Cobar Park; Corney Town; Cullen Bullen; Hartley; Hermitage Flat; Lidsdale; Lithgow; Little Hartley; Littleton; Marrangaroo; McKellars Park; Morts Estate; Newnes; Oakey Park; Pottery Estate; Rydal; Sheedys Gully; South Bowenfels; South Littleton; Vale Of Clwydd,Central West,0.0,159,False
+2791,Carcoar,Carcoar,Central West,0.0,3,False
+2792,Mandurama,Mandurama,Central West,0.0,4,False
+2793,"Woodstock, Darbys Falls",Darbys Falls; Woodstock,Central West,0.0,11,False
+2794,"Cowra, Wattamondara",Cowra; Wattamondara,Central West,0.0,120,False
+2795,"Kelso, Bathurst, West Bathurst +25 more",Abercrombie; Bathurst; Burraga; Eglinton; Gormans Hill; Hobbys Yards; Kelso; Kirkconnell; Llanarth; Mitchell; Mount David; Newbridge; Palmers Oaky; Peel; Perthville; Raglan; Robin Hill; Rockley; Sofala; South Bathurst; Sunny Corner; Trunkey Creek; Wattle Flat; West Bathurst; White Rock; Windradyne; Wisemans Creek; Yetholme,Central West,0.0,385,False
+2797,Lyndhurst,Lyndhurst,Central West,0.0,3,False
+2798,Millthorpe,Millthorpe,Central West,0.0,8,False
+2799,"Blayney, Neville, Barry",Barry; Blayney; Neville,Central West,0.0,37,False
+2800,"Orange, Clifton Grove, Cargo +3 more",Cargo; Clifton Grove; Lucknow; Orange; Shadforth; Spring Hill,Central West,0.0,448,False
+2803,Bendick Murrell,Bendick Murrell,Capital Region,0.0,1,False
+2804,"Canowindra, Moorbel, Billimari",Billimari; Canowindra; Moorbel,Central West,0.0,24,False
+2805,Gooloogong,Gooloogong,Central West,0.0,4,False
+2806,Eugowra,Eugowra,Central West,0.0,10,False
+2807,Koorawatha,Koorawatha,Capital Region,0.0,6,False
+2808,Wyangala,Wyangala,Central West,0.0,1,False
+2809,Greenethorpe,Greenethorpe,Central West,0.0,2,False
+2810,"Grenfell, Caragabal, Bimbi",Bimbi; Caragabal; Grenfell,Central West,0.0,36,False
+2817,Tooraweenah,Tooraweenah,Far West and Orana,0.0,3,False
+2818,Geurie,Geurie,Far West and Orana,0.0,8,False
+2820,"Wellington, Montefiores, Stuart Town +2 more",Bodangora; Montefiores; Mumbil; Stuart Town; Wellington,Far West and Orana,0.0,65,False
+2821,Narromine,Narromine,Far West and Orana,0.0,41,False
+2822,Eumungerie,Eumungerie,Far West and Orana,0.0,2,False
+2823,Trangie,Trangie,Far West and Orana,0.0,12,False
+2824,"Warren, Ravenswood",Ravenswood; Warren,Far West and Orana,0.0,27,False
+2825,Nyngan,Nyngan,Far West and Orana,0.0,25,False
+2826,Nevertire,Nevertire,Far West and Orana,0.0,3,False
+2827,"Gilgandra, Collie",Collie; Gilgandra,Far West and Orana,0.0,33,False
+2828,"Gulargambone, Armatree",Armatree; Gulargambone,Far West and Orana,0.0,9,False
+2829,Coonamble,Coonamble,Far West and Orana,0.0,37,False
+2830,"Dubbo, Brocklehurst, Ballimore +1 more",Ballimore; Brocklehurst; Dubbo; Mogriguy,Far West and Orana,0.0,405,False
+2831,"Wongarbon, Girilambone, Coolabah +6 more",Byrock; Carinda; Coolabah; Elong Elong; Girilambone; Hermidale; Nymagee; Quambone; Wongarbon,Far West and Orana,0.0,14,False
+2832,"Walgett, Cumborah",Cumborah; Walgett,Far West and Orana,0.0,23,False
+2833,Collarenebri,Collarenebri,Far West and Orana,0.0,8,False
+2834,"Lightning Ridge, Angledool",Angledool; Lightning Ridge,Far West and Orana,0.0,31,False
+2835,"Cobar, Canbelego",Canbelego; Cobar,Far West and Orana,0.0,53,False
+2836,"Wilcannia, White Cliffs",White Cliffs; Wilcannia,Far West and Orana,0.0,14,False
+2838,Goodooga,Goodooga,Far West and Orana,0.0,3,False
+2839,"Brewarrina, Weilmoringle",Brewarrina; Weilmoringle,Far West and Orana,0.0,16,False
+2840,"Bourke, Louth, Enngonia +2 more",Bourke; Enngonia; Louth; North Bourke; Wanaaring,Far West and Orana,0.0,33,False
+2842,Mendooran,Mendooran,Far West and Orana,0.0,6,False
+2843,Coolah,Coolah,Far West and Orana,0.0,14,False
+2844,"Dunedoo, Leadville, Cobbora",Cobbora; Dunedoo; Leadville,Central West,0.0,14,False
+2845,Wallerawang,Wallerawang,Central West,0.0,24,False
+2846,"Capertee, Glen Davis",Capertee; Glen Davis,Central West,0.0,4,False
+2847,Portland,Portland,Central West,0.0,26,False
+2848,"Kandos, Charbon, Clandulla",Charbon; Clandulla; Kandos,Central West,0.0,25,False
+2849,Rylstone,Rylstone,Central West,0.0,11,False
+2850,"Mudgee, Cooks Gap, Yarrawonga +13 more",Bombira; Cooks Gap; Grattai; Hargraves; Hill End; Home Rule; Ilford; Lue; Menah; Mudgee; Putta Bucca; Tambaroora; Ulan; Windeyer; Wollar; Yarrawonga,Central West,0.0,154,False
+2852,"Gulgong, Cope",Cope; Gulgong,Central West,0.0,29,False
+2864,"Cudal, Toogong",Cudal; Toogong,Central West,0.0,10,False
+2865,Manildra,Manildra,Central West,0.0,7,False
+2866,Molong,Molong,Central West,0.0,21,False
+2867,Cumnock,Cumnock,Central West,0.0,6,False
+2868,Yeoval,Yeoval,Far West and Orana,0.0,4,False
+2869,"Peak Hill, Tomingley",Peak Hill; Tomingley,Central West,0.0,14,False
+2870,"Parkes, Cookamidgera, Alectown",Alectown; Cookamidgera; Parkes,Central West,0.0,128,False
+2871,Forbes,Forbes,Central West,0.0,89,False
+2873,"Tottenham, Albert",Albert; Tottenham,Central West,0.0,8,False
+2874,Tullamore,Tullamore,Central West,0.0,4,False
+2875,"Trundle, Fifield",Fifield; Trundle,Central West,0.0,8,False
+2876,Bogan Gate,Bogan Gate,Central West,0.0,2,False
+2877,"Condobolin, Euabalong, Euabalong West",Condobolin; Euabalong; Euabalong West,Central West,0.0,43,False
+2878,Ivanhoe,Ivanhoe,Far West and Orana,0.0,7,False
+2879,"Menindee, Sunset Strip",Menindee; Sunset Strip,Far West and Orana,0.0,15,False
+2880,"Broken Hill, Tibooburra, Silverton",Broken Hill; Silverton; Tibooburra,Far West and Orana,0.0,261,False
+2898,Lord Howe Island,Lord Howe Island,Mid North Coast,0.0,1,False
+3644,Barooga,Barooga,Murray,0.0,22,False
+3691,Lake Hume Village,Lake Hume Village,Murray,0.0,1,False
+4383,Jennings,Jennings,New England and North West,0.0,3,False
