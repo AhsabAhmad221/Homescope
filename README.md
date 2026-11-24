@@ -1,28 +1,34 @@
-# Sydney Rent Dashboard
+# Sydney Housing Dashboard
 
-**Where can a student or young worker still afford to rent in Sydney, and where have rents jumped the most since 2023?**
+**Where can a student or young worker still afford to rent or buy in Sydney, and where have prices jumped the most since 2023?**
 
 **Live demo:** _coming soon_
 
-![Dashboard overview](docs/dashboard_top.png)
-![Biggest rises and cheapest postcodes](docs/dashboard_charts.png)
+![Renters view](docs/dashboard_top.png)
+![Buyers view](docs/buyers_top.png)
 
-An interactive Streamlit dashboard built on **829,285 real leases** lodged with NSW Fair Trading between January 2023 and October 2026. Unlike listing sites, these are rents people actually signed up to pay, not asking prices.
+An interactive Streamlit dashboard with two modes:
+
+- **Rent:** built on **829,285 real leases** lodged with NSW Fair Trading between January 2023 and October 2026. These are rents people actually signed up to pay, not asking prices.
+- **Buy:** built on the official quarterly **median sale prices for every Sydney postcode** from the NSW Rent and Sales Report, January–March 2023 to January–March 2026.
 
 ## What it does
 
-- **Filters:** type of place, bedrooms, region and comparison period
-- **Budget:** set a weekly maximum, or enter your income and use the 30% rental-stress benchmark
-- **Share-house mode:** estimated equal-share cost per bedroom, for people renting a room
-- **Headline insight:** median rent change between two periods, before and after inflation (ABS CPI for Sydney)
-- **Chart 1:** monthly median rent with a 3-month rolling median
-- **Chart 2:** the 10 postcodes with the biggest % rise, only counting postcodes with at least 30 leases in both periods
-- **Chart 3:** the cheapest postcodes within your budget
-- **Downloads:** every table can be exported as CSV
+| | Rent | Buy |
+|---|---|---|
+| Filters | Type of place, bedrooms, region | House (non-strata) or unit/townhouse (strata), region |
+| Budget | Weekly maximum, or income with the 30% rental-stress rule | Maximum price, or income + deposit + interest rate, with repayments capped at 30% of income |
+| Headline | Median rent change, before and after inflation | Greater Sydney median price change, before and after inflation |
+| Chart 1 | Monthly median rent with a 3-month rolling median | Greater Sydney median price by quarter |
+| Chart 2 | Biggest rent rises by postcode (30+ leases in both periods) | Biggest price rises by postcode (more than 30 sales in both quarters) |
+| Chart 3 | Cheapest postcodes within budget | Postcodes with a median under your price limit |
+| Extras | Share-house mode (estimated cost per bedroom) | Option to include postcodes with 11–30 sales, shown as less reliable |
+
+Regions are labelled with example suburbs, e.g. *South West (Liverpool, Leppington, Fairfield)*, picked from the postcodes with the most leases in each region. Every table can be downloaded as CSV.
 
 ## Key findings
 
-Comparing 2023 with the latest 12 months (Nov 2025 – Oct 2026), Greater Sydney:
+**Renting.** Comparing 2023 with the latest 12 months (Nov 2025 – Oct 2026), across Greater Sydney:
 
 | Property | 2023 median | Latest 12 months | Change | After inflation |
 |---|---|---|---|---|
@@ -31,29 +37,37 @@ Comparing 2023 with the latest 12 months (Nov 2025 – Oct 2026), Greater Sydney
 | 2-bed unit | $695 | $800 | +15.1% | +5.2% |
 | 3-bed house | $635 | $740 | +16.5% | +6.5% |
 
-Prices overall in Sydney (CPI) rose 9.4% over the same period, so rents have grown faster than inflation for every type above.
+**Buying.** Comparing the Jan–Mar 2023 and Jan–Mar 2026 quarters, across Greater Sydney:
 
-- **The cheapest areas are rising fastest.** The biggest 1-bed unit increases were in Bankstown (+52%), Fairfield (+38%) and St Marys (+36%). The places that used to be affordable are catching up.
-- **Location matters more than size.** A 3-bed house ($740) costs less than a 2-bed unit ($800), because houses are concentrated in cheaper outer suburbs.
-- **On a $600/week budget,** a 2-bed unit is within reach in 41 of 185 qualifying postcodes, almost all in the west, south-west and Central Coast. The cheapest are Tahmoor ($440), Cabramatta ($450) and Gorokan ($470).
-- **Sharing helps a lot.** The equal-share cost per bedroom of a 3-bed house is about $247/week.
+| Property | Jan–Mar 2023 | Jan–Mar 2026 | Change | After inflation |
+|---|---|---|---|---|
+| House (non-strata) | $1.25M | $1.55M | +24.0% | +12.3% |
+| Unit/townhouse (strata) | $751k | $855k | +13.8% | +3.1% |
+
+- **The cheapest areas are rising fastest.** The biggest 1-bed rent rises were in Bankstown (+52%), Fairfield (+38%) and St Marys (+36%). For house prices, Mount Druitt rose 47% ($665k → $980k).
+- **A typical young buyer is priced out of houses.** On $120k household income with a $100k deposit at 6.75%, keeping repayments at 30% of income allows a price of about $563k. No Sydney postcode has a median house price that low: the cheapest is Tahmoor at $860k. Only 8 of 101 postcodes have a median unit price under the limit, led by Fairfield ($490k), Mount Druitt ($499k) and Guildford ($506k).
+- **Location matters more than size for renters.** A 3-bed house ($740) rents for less than a 2-bed unit ($800), because houses are concentrated in cheaper outer suburbs.
 
 ## How it works
 
 ```
-NSW Fair Trading XLSX files ──► clean_data.py ──► data/processed/rent_clean.csv.gz ──► app.py
-ABS postcode files ──► build_postcode_lookup.py ──► data/reference/postcode_lookup.csv ──┘
+NSW Fair Trading bond XLSX ──► clean_data.py ──► rent_clean.csv.gz ───────────────┐
+DCJ Rent and Sales XLSX ─────► clean_sales.py ─► sales_*_quarterly.csv ────────────┼──► app.py
+ABS postcode files ──────────► build_postcode_lookup.py ─► postcode_lookup.csv ────┘
 ```
 
 | File | Job |
 |---|---|
 | `build_postcode_lookup.py` | Uses ABS mesh-block files to give each postcode its suburb names, main region, and whether it is in Greater Sydney |
-| `clean_data.py` | Finds the real header row in each Excel file, standardises column names, checks no month is counted twice, removes invalid rows with a report, keeps Greater Sydney and saves a compressed CSV |
-| `analysis.py` | All the calculations (medians, trends, rankings, inflation), kept separate from the page so they can be tested |
+| `clean_data.py` | Finds the real header row in each bond file, standardises columns, blocks double-counted months, removes invalid rows with a report, keeps Greater Sydney, saves a compressed CSV |
+| `clean_sales.py` | Reads 13 quarterly sales tables, turns suppressed values (`s`, `-`) into sales bands, blocks duplicate quarters, flags bulk-sale distortions, keeps Greater Sydney |
+| `analysis.py` | All calculations (medians, trends, rankings, inflation, mortgage maths), kept separate from the page so they can be tested |
 | `app.py` | The Streamlit dashboard |
-| `tests/test_pipeline.py` | 12 pytest tests covering cleaning rules, the postcode join, double counting and median calculations |
+| `tests/test_pipeline.py` | 19 pytest tests |
 
-### Cleaning report
+### Data quality
+
+**Rent cleaning report**
 
 | Step | Rows removed | Rows left |
 |---|---|---|
@@ -67,26 +81,35 @@ ABS postcode files ──► build_postcode_lookup.py ──► data/reference/p
 | Postcode not in ABS residential list | 58 | 1,142,099 |
 | Outside Greater Sydney | 312,814 | 829,285 |
 
-The $100 and $5,000 limits catch data-entry errors (a rent typed as $5, or a monthly figure entered as weekly). They barely move the medians, because medians aren't pulled around by extreme values.
+**Sales: bulk-sale distortions.** Some official postcode medians are distorted by bulk sales, where a whole building sells in one deal and every unit is recorded at the full price. Coogee units in the Jan–Mar 2026 quarter show a median of $8.95M, equal to the upper quartile, from 184 sales against a usual 55–85. The pipeline flags a postcode-quarter when its median is more than 60% above or 40% below that postcode's usual level, or exactly equals a quartile. 17 of 4,942 published medians were flagged and left out of rankings.
 
 ## Methodology
 
-- **Median, not mean.** Rents have a long tail of expensive properties. The median is the middle lease, so a few luxury homes can't drag it up.
-- **Every median is calculated from individual leases.** Medians are never averaged or combined, because the median of several medians is not the overall median.
-- **Like-for-like.** Every figure is for one dwelling type and one bedroom count, so a change in the mix of properties can't look like a change in rent.
-- **Minimum sample size.** Postcodes need at least 30 leases in a period before they are ranked, so a postcode with 3 leases can't top the chart.
-- **No double counting.** The pipeline stops with an error if two files contain the same month.
-- **Greater Sydney** follows the ABS Greater Capital City Statistical Area (2021), which includes the Central Coast. A postcode counts as Greater Sydney if most of its residential mesh blocks are inside it. The full list is in `data/reference/postcode_lookup.csv`.
-- **Inflation** uses the ABS quarterly All Groups CPI for Sydney, averaged over each period. October 2026 uses the latest published quarter.
+- **Median, not mean.** Prices have a long tail. The median is the middle value, so a few luxury properties can't drag it up.
+- **Never a median of medians.** Rent medians are calculated from individual leases. Sales come as official medians, so quarters are never combined: one quarter is compared with another.
+- **Like-for-like.** Rents compare one dwelling type and bedroom count. Sales compare houses with houses and units with units. Default comparisons use the same quarter in different years to avoid seasonal effects.
+- **Minimum sample size.** Postcodes need 30+ leases, or more than 30 sales, before they are ranked.
+- **No double counting.** Both pipelines stop with an error if a month or quarter appears in two files.
+- **Greater Sydney** follows the ABS Greater Capital City Statistical Area (2021), which includes the Central Coast.
+- **Inflation** uses the ABS quarterly All Groups CPI for Sydney.
+- **Buying budget.** Monthly repayments are capped at 30% of gross household income. The loan is the amount those repayments cover over 30 years at the chosen rate (default 6.75%, about the average owner-occupier variable rate in November 2026), plus the deposit.
 
 ## Limitations
 
-- **New leases only.** Bonds are lodged when a tenancy starts, so this shows what new tenants pay, not existing tenants' rents.
-- **Not every lease is included.** Some tenancies have no bond lodged, and details are entered by agents and landlords without verification.
-- **Postcode, not suburb.** Rents are recorded by postcode. Suburb names are labels for the postcode area, not separate suburb-level prices.
-- **No quality information.** There's nothing on size, condition, furnishing or exact location.
-- **Share-house mode is an estimate.** It splits rent equally across bedrooms. Real room rents vary with room size, ensuites and shared spaces.
-- **The 30% rule is indicative.** It's a common benchmark for rental stress, not a full assessment of anyone's finances.
+**Rent**
+- Covers new leases only, so it shows what new tenants pay, not existing tenants' rents.
+- Not every tenancy has a bond lodged, and details are entered by agents and landlords without verification.
+- Share-house mode is an estimate: it splits rent equally across bedrooms.
+
+**Buy**
+- No bedroom counts. "Strata" mixes 1-bed units and 3-bed townhouses, and some Torrens-title townhouses count as non-strata.
+- Sales data is published about six months after the quarter ends.
+- Single-quarter postcode medians are volatile, because they depend on which properties happened to sell.
+- The calculator is indicative, not financial advice. It ignores stamp duty, fees, lenders mortgage insurance, other debts and lender assessment buffers.
+
+**Both**
+- Data is by postcode, not suburb. Suburb names are labels for the postcode area.
+- No information on size, condition or exact location.
 
 ## Run it locally
 
@@ -101,25 +124,30 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The cleaned data is included, so the app runs straight away.
+The processed data is included, so the app runs straight away.
 
 ### Rebuild the data from scratch (optional)
 
-1. Download from the [NSW rental bond data page](https://www.nsw.gov.au/housing-and-construction/rental-forms-surveys-and-data/rental-bond-data) the lodgement files for **year 2023, year 2024, year 2025** and the **monthly files for January–October 2026** into `data/raw/`. Don't mix a year's annual file with that year's monthly files (the pipeline will refuse).
-2. Download `MB_2021_AUST.xlsx`, `POA_2021_AUST.xlsx` and `SAL_2021_AUST.xlsx` from the [ABS ASGS allocation files page](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/allocation-files) into `data/raw/abs/`.
-3. Run:
+1. **Rent:** from the [NSW rental bond data page](https://www.nsw.gov.au/housing-and-construction/rental-forms-surveys-and-data/rental-bond-data), download the lodgement files for **year 2023, 2024, 2025** and the **monthly files for January–October 2026** into `data/raw/`.
+2. **Sales:** from the [Rent and Sales Report page](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales/rent-and-sales-report.html) and [previous reports](https://dcj.nsw.gov.au/about-us/families-and-communities-statistics/housing-rent-and-sales/previous-rent-and-sales-reports.html), download the **sales tables** for every quarter from March 2023 to March 2026 into `data/raw/dcj/`.
+3. **Postcodes:** from the [ABS allocation files page](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/allocation-files), download `MB_2021_AUST.xlsx`, `POA_2021_AUST.xlsx` and `SAL_2021_AUST.xlsx` into `data/raw/abs/`.
+4. Run:
 
 ```bash
 python build_postcode_lookup.py
 python clean_data.py
+python clean_sales.py
 python -m pytest
 ```
 
-## Data sources and licence
+## Data sources and licences
 
-- **Rental bond lodgements:** NSW Fair Trading. © State of New South Wales. For current information go to www.nsw.gov.au. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Postcode, suburb and Greater Sydney boundaries:** Australian Bureau of Statistics, ASGS Edition 3 (2021) allocation files, CC BY 4.0.
+- **Rental bond lodgements:** NSW Fair Trading. © State of New South Wales. For current information go to www.nsw.gov.au. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Sale prices:** NSW Rent and Sales Report, © State of New South Wales (Department of Communities and Justice), [copyright notice](https://dcj.nsw.gov.au/statements/copyright-and-disclaimer.html), CC BY 4.0. Tables for March 2023 – March 2026 quarters, accessed November 2026. Modified: suppressed values recoded as sales bands, and bulk-sale distortions flagged.
+- **Postcodes, suburbs and Greater Sydney boundaries:** Australian Bureau of Statistics, ASGS Edition 3 (2021) allocation files, CC BY 4.0.
 - **Consumer Price Index:** Australian Bureau of Statistics, Consumer Price Index Australia, quarterly All Groups CPI for Sydney, CC BY 4.0.
+
+This project is not affiliated with or endorsed by the NSW Government.
 
 ## Built with
 

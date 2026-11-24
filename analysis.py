@@ -23,6 +23,19 @@ def prepare_rent_data(df):
     return df
 
 
+def prepare_sales_data(sales):
+    sales = sales.copy()
+    main_suburb = sales["suburbs"].str.split(",").str[0].str.replace(r" \+\d+ more$", "", regex=True)
+    sales["area"] = sales["postcode"].astype(str) + " · " + main_suburb
+    sales["quarter_label"] = pd.PeriodIndex(sales["quarter"], freq="Q").strftime("%b %Y quarter")
+    return sales
+
+
+def quarter_name(quarter):
+    period = pd.Period(quarter, freq="Q")
+    return f"{period.start_time:%b}–{period.end_time:%b %Y}"
+
+
 def add_rent_measure(df, per_bedroom):
     df = df.copy()
     if per_bedroom:
@@ -125,3 +138,56 @@ def cpi_for_period(cpi, period):
 
 def real_percent_change(nominal_percent, inflation_percent):
     return ((1 + nominal_percent / 100) / (1 + inflation_percent / 100) - 1) * 100
+
+
+def region_examples(rents, per_region=3):
+    counts = rents.groupby(["region", "area"]).size().reset_index(name="leases")
+    counts["suburb"] = counts["area"].str.split(" · ").str[1]
+    counts = counts.sort_values(["region", "leases"], ascending=[True, False])
+    return {region: ", ".join(group["suburb"].head(per_region)) for region, group in counts.groupby("region")}
+
+
+def region_label(region, examples):
+    short = region.replace("Sydney - ", "")
+    return f"{short} ({examples[region]})" if region in examples else short
+
+
+def max_loan(monthly_repayment, annual_rate_percent, years=30):
+    months = years * 12
+    monthly_rate = annual_rate_percent / 100 / 12
+    if monthly_rate == 0:
+        return monthly_repayment * months
+    return monthly_repayment * (1 - (1 + monthly_rate) ** -months) / monthly_rate
+
+
+def buying_budget(annual_income, deposit, annual_rate_percent, years=30, share=RENT_STRESS_SHARE):
+    monthly_repayment = annual_income / 12 * share
+    loan = max_loan(monthly_repayment, annual_rate_percent, years)
+    return {"monthly_repayment": monthly_repayment, "loan": loan, "price": loan + deposit}
+
+
+def filter_sales(sales, dwelling_type, regions, include_low_sales):
+    mask = (sales["dwelling_type"] == dwelling_type) & sales["median_price"].notna() & ~sales["distorted"]
+    if regions:
+        mask &= sales["region"].isin(regions)
+    if not include_low_sales:
+        mask &= sales["sales_band"] == "More than 30"
+    return sales[mask]
+
+
+def biggest_price_rises(sales, base_quarter, compare_quarter, top_n=10):
+    columns = ["postcode", "area", "suburbs", "region", "median_price", "sales_band"]
+    before = sales[sales["quarter"] == base_quarter][columns]
+    after = sales[sales["quarter"] == compare_quarter][columns]
+    both = before.merge(after, on=["postcode", "area", "suburbs", "region"], suffixes=("_before", "_after"))
+    both = both[(both["sales_band_before"] == "More than 30") & (both["sales_band_after"] == "More than 30")].copy()
+    both["change_dollars"] = both["median_price_after"] - both["median_price_before"]
+    both["change_percent"] = percent_change(both["median_price_before"], both["median_price_after"])
+    both = both.sort_values("change_percent", ascending=False)
+    return both.head(top_n), both
+
+
+def affordable_sales(sales, quarter, max_price):
+    in_quarter = sales[sales["quarter"] == quarter]
+    affordable = in_quarter[in_quarter["median_price"] <= max_price].sort_values("median_price")
+    return affordable, len(in_quarter)

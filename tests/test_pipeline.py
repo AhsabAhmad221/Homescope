@@ -155,3 +155,76 @@ def test_small_postcodes_are_left_out_of_rankings():
 def test_share_house_mode_divides_by_bedrooms_and_keeps_studios_whole():
     df = pd.DataFrame({"weekly_rent": [900, 500], "bedrooms": [3, 0]})
     assert add_rent_measure(df, per_bedroom=True)["rent"].tolist() == [300, 500]
+
+
+def test_max_loan_matches_standard_mortgage_formula():
+    from analysis import max_loan
+
+    assert round(max_loan(2500, 6.75, 30)) == 385447
+    assert max_loan(1000, 0, 1) == 12000
+
+
+def test_buying_budget_adds_deposit_and_caps_repayments_at_30_percent():
+    from analysis import buying_budget
+
+    budget = buying_budget(annual_income=120_000, deposit=50_000, annual_rate_percent=6.0, years=30)
+    assert budget["monthly_repayment"] == 3000
+    assert round(budget["price"] - budget["loan"]) == 50_000
+
+
+def test_reporting_period_is_read_as_a_quarter():
+    from clean_sales import parse_reporting_period
+
+    assert str(parse_reporting_period("Reporting period: January - March 2026")) == "2026Q1"
+    assert str(parse_reporting_period("Reporting period: October to December 2025")) == "2025Q4"
+
+
+def test_suppressed_sales_values_become_missing_with_a_band():
+    from clean_sales import sales_band, to_number
+
+    values = pd.Series(["1,234", "s", "-", "45"])
+    assert to_number(values).isna().tolist() == [False, True, True, False]
+    assert [sales_band(v) for v in values] == ["More than 30", "11–30", "10 or fewer", "More than 30"]
+
+
+def test_same_quarter_in_two_files_is_rejected():
+    from clean_sales import check_one_file_per_quarter
+
+    with pytest.raises(ValueError, match="2025Q1"):
+        check_one_file_per_quarter({"a.xlsx": pd.Period("2025Q1"), "b.xlsx": pd.Period("2025Q1")})
+
+
+def test_price_rankings_need_more_than_30_sales_in_both_quarters():
+    from analysis import biggest_price_rises
+
+    sales = pd.DataFrame(
+        {
+            "quarter": ["2023Q1", "2026Q1", "2023Q1", "2026Q1"],
+            "postcode": [2000, 2000, 2001, 2001],
+            "area": ["2000 · A", "2000 · A", "2001 · B", "2001 · B"],
+            "suburbs": ["A", "A", "B", "B"],
+            "region": ["R"] * 4,
+            "median_price": [1_000_000, 1_100_000, 500_000, 900_000],
+            "sales_band": ["More than 30", "More than 30", "11–30", "More than 30"],
+        }
+    )
+    top, _ = biggest_price_rises(sales, "2023Q1", "2026Q1")
+    assert top["area"].tolist() == ["2000 · A"]
+    assert top["change_percent"].round(1).tolist() == [10.0]
+
+
+def test_bulk_sale_distortion_is_flagged():
+    from clean_sales import flag_distorted_medians
+
+    quarters = [f"202{y}Q1" for y in range(3, 7)]
+    prices = pd.DataFrame(
+        {
+            "quarter": quarters,
+            "postcode": [2034] * 4,
+            "dwelling_type": ["Unit/townhouse (strata)"] * 4,
+            "median_price": [1_150_000, 1_400_000, 1_370_000, 8_954_000],
+            "lower_quartile": [958_000, 1_220_000, 1_025_000, 2_995_000],
+            "upper_quartile": [1_490_000, 1_775_000, 1_910_000, 8_954_000],
+        }
+    )
+    assert flag_distorted_medians(prices)["distorted"].tolist() == [False, False, False, True]
