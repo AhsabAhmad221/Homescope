@@ -251,3 +251,20 @@ def test_income_needed_to_rent_uses_the_30_percent_rule():
     from analysis import income_needed_to_rent
 
     assert income_needed_to_rent(600) == 104_000
+
+
+def test_suburb_picker_maps_each_suburb_to_its_postcode():
+    from analysis import describe_selection, suburb_options
+
+    lookup = pd.DataFrame(
+        {
+            "postcode": [2200, 2037, 2800],
+            "all_suburbs": ["Bankstown; Condell Park", "Forest Lodge; Glebe", "Orange"],
+            "in_greater_sydney": [True, True, False],
+        }
+    )
+    options = suburb_options(lookup)
+    assert options["label"].tolist() == ["Bankstown (2200)", "Condell Park (2200)", "Forest Lodge (2037)", "Glebe (2037)"]
+    postcodes, short, covers = describe_selection(options, ["Glebe (2037)", "Bankstown (2200)"])
+    assert postcodes == [2037, 2200]
+    assert covers[2200] == "Bankstown, Condell Park"

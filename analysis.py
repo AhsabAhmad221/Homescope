@@ -45,10 +45,10 @@ def add_rent_measure(df, per_bedroom):
     return df
 
 
-def filter_rentals(df, dwelling_type, bedrooms, regions):
+def filter_rentals(df, dwelling_type, bedrooms, postcodes):
     mask = (df["dwelling_type"] == dwelling_type) & (df["bedroom_group"] == bedrooms)
-    if regions:
-        mask &= df["region"].isin(regions)
+    if postcodes:
+        mask &= df["postcode"].isin(postcodes)
     return df[mask]
 
 
@@ -140,16 +140,21 @@ def real_percent_change(nominal_percent, inflation_percent):
     return ((1 + nominal_percent / 100) / (1 + inflation_percent / 100) - 1) * 100
 
 
-def region_examples(rents, per_region=3):
-    counts = rents.groupby(["region", "area"]).size().reset_index(name="leases")
-    counts["suburb"] = counts["area"].str.split(" · ").str[1]
-    counts = counts.sort_values(["region", "leases"], ascending=[True, False])
-    return {region: ", ".join(group["suburb"].head(per_region)) for region, group in counts.groupby("region")}
+def suburb_options(lookup):
+    sydney = lookup[lookup["in_greater_sydney"]].copy()
+    sydney["suburb"] = sydney["all_suburbs"].str.split("; ")
+    options = sydney.explode("suburb")[["suburb", "postcode", "all_suburbs"]]
+    options["label"] = options["suburb"] + " (" + options["postcode"].astype(str) + ")"
+    return options.sort_values(["suburb", "postcode"]).reset_index(drop=True)
 
 
-def region_label(region, examples):
-    short = region.replace("Sydney - ", "")
-    return f"{short} ({examples[region]})" if region in examples else short
+def describe_selection(options, labels):
+    chosen = options[options["label"].isin(labels)]
+    names = chosen["suburb"].tolist()
+    short = ", ".join(names[:3]) + (f" +{len(names) - 3} more" if len(names) > 3 else "")
+    postcodes = sorted(chosen["postcode"].unique())
+    covers = {pc: group["all_suburbs"].iloc[0].replace("; ", ", ") for pc, group in chosen.groupby("postcode")}
+    return postcodes, short, covers
 
 
 def max_loan(monthly_repayment, annual_rate_percent, years=30):
@@ -166,10 +171,10 @@ def buying_budget(annual_income, deposit, annual_rate_percent, years=30, share=R
     return {"monthly_repayment": monthly_repayment, "loan": loan, "price": loan + deposit}
 
 
-def filter_sales(sales, dwelling_type, regions, include_low_sales):
+def filter_sales(sales, dwelling_type, postcodes, include_low_sales):
     mask = (sales["dwelling_type"] == dwelling_type) & sales["median_price"].notna() & ~sales["distorted"]
-    if regions:
-        mask &= sales["region"].isin(regions)
+    if postcodes:
+        mask &= sales["postcode"].isin(postcodes)
     if not include_low_sales:
         mask &= sales["sales_band"] == "More than 30"
     return sales[mask]

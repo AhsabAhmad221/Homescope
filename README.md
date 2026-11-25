@@ -16,7 +16,7 @@ An interactive Streamlit dashboard with two modes:
 
 | | Rent | Buy |
 |---|---|---|
-| Filters | Type of place, bedrooms, region | House (non-strata) or unit/townhouse (strata), region |
+| Filters | Suburbs, type of place, bedrooms | Suburbs, house (non-strata) or unit/townhouse (strata) |
 | Budget | Weekly maximum, or income with the 30% rental-stress rule | Maximum price, or income + deposit + interest rate, with repayments capped at 30% of income |
 | Headline | Median rent change, before and after inflation | Greater Sydney median price change, before and after inflation |
 | Income needed | Yearly income needed for the median rent to be 30% of income | Household income needed to buy the median with your deposit and rate, with repayments at 30% of income |
@@ -25,7 +25,7 @@ An interactive Streamlit dashboard with two modes:
 | Chart 3 | Cheapest postcodes within budget | Postcodes with a median under your price limit |
 | Extras | Share-house mode (estimated cost per bedroom) | Option to include postcodes with 11–30 sales, shown as less reliable |
 
-Regions are labelled with example suburbs, e.g. *South West (Liverpool, Leppington, Fairfield)*, picked from the postcodes with the most leases in each region. Every table can be downloaded as CSV.
+**Search by suburb.** Type any of 826 Greater Sydney suburbs. Because both datasets are published by postcode, each suburb maps to its postcode, and the app says what that postcode covers (e.g. *2200 covers Bankstown, Condell Park*). Pick one suburb in Buy mode to see that postcode's own median price, trend and income needed next to Greater Sydney. Every table can be downloaded as CSV.
 
 ## Key findings
 

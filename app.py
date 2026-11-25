@@ -26,14 +26,15 @@ from analysis import (
     prepare_sales_data,
     quarter_name,
     real_percent_change,
-    region_examples,
-    region_label,
+    describe_selection,
+    suburb_options,
 )
 
 RENT_PATH = "data/processed/rent_clean.csv.gz"
 SALES_PATH = "data/processed/sales_postcode_quarterly.csv"
 SYDNEY_SALES_PATH = "data/processed/sales_greater_sydney_quarterly.csv"
 CPI_PATH = "data/reference/cpi_sydney_quarterly.csv"
+LOOKUP_PATH = "data/reference/postcode_lookup.csv"
 DEFAULT_INTEREST_RATE = 6.75
 LOAN_YEARS = 30
 ACCENT = "#2a78d6"
@@ -53,7 +54,8 @@ def load_data():
     sales = prepare_sales_data(pd.read_csv(SALES_PATH))
     sydney_sales = pd.read_csv(SYDNEY_SALES_PATH)
     cpi = pd.read_csv(CPI_PATH)
-    return rents, sales, sydney_sales, cpi
+    suburbs = suburb_options(pd.read_csv(LOOKUP_PATH))
+    return rents, sales, sydney_sales, cpi, suburbs
 
 
 def money(value):
@@ -113,7 +115,8 @@ def horizontal_bars(labels, values, text, customdata, hovertemplate, colors=ACCE
     ))
     low = min(0, values.min() * 1.25)
     fig.update_xaxes(showticklabels=False, range=[low, values.max() * 1.25])
-    return style_figure(fig, 420, horizontal_bars=True)
+    height = min(420, 60 + 40 * len(values))
+    return style_figure(fig, height, horizontal_bars=True)
 
 
 def show_table(table, file_name):
@@ -121,17 +124,22 @@ def show_table(table, file_name):
     st.download_button("Download CSV", table.to_csv(index=False), file_name, "text/csv")
 
 
-rents, sales, sydney_sales, cpi = load_data()
-examples = region_examples(rents)
+rents, sales, sydney_sales, cpi, suburbs = load_data()
 
 with st.sidebar:
     mode = st.radio("I'm looking to", ["Rent", "Buy"], horizontal=True)
-    regions = st.multiselect(
-        "Regions (leave empty for all of Greater Sydney)",
-        sorted(rents["region"].unique()),
-        format_func=lambda r: region_label(r, examples),
+    chosen = st.multiselect(
+        "Suburbs (type to search, leave empty for all of Greater Sydney)",
+        suburbs["label"].tolist(),
+        placeholder="e.g. Bankstown, Parramatta",
     )
-area_text = ", ".join(r.replace("Sydney - ", "") for r in regions) if regions else "Greater Sydney"
+    postcodes, area_text, covers = describe_selection(suburbs, chosen)
+    if len(postcodes) == 1:
+        area_text = f"postcode {postcodes[0]} ({area_text})"
+    if covers:
+        st.caption("Prices are published by postcode, so each suburb shows its whole postcode: "
+                   + "; ".join(f"**{pc}** covers {names}" for pc, names in covers.items()) + ".")
+area_text = area_text or "Greater Sydney"
 
 
 def render_rent():
@@ -165,7 +173,7 @@ def render_rent():
         later = [p for p in period_labels if period_labels.index(p) > period_labels.index(base_label)]
         compare_label = st.selectbox("To", later, index=len(later) - 1)
 
-    selection = add_rent_measure(filter_rentals(rents, dwelling_type, bedrooms, regions), per_bedroom)
+    selection = add_rent_measure(filter_rentals(rents, dwelling_type, bedrooms, postcodes), per_bedroom)
     bedroom_text = {"Studio": "studio", "5+": "5+ bedroom"}.get(bedrooms, f"{bedrooms}-bed")
     place = f"{bedroom_text} {dwelling_type.lower()}"
     rent_word = "cost per bedroom" if per_bedroom else "rent"
@@ -174,12 +182,12 @@ def render_rent():
     st.caption("Median weekly rent on new leases, from NSW Fair Trading rental bond lodgements "
                f"(Jan 2023 – {rents['month'].max():%b %Y}). Figures are estimates based on bonds lodged at the start of a tenancy.")
     if selection.empty:
-        st.warning("No leases match these filters. Try another type of place, bedroom count or region.")
+        st.warning("No leases match these filters. Try another type of place, bedroom count or suburb.")
         return
 
     base_median, base_leases = period_median(selection, periods[base_label])
     compare_median, compare_leases = period_median(selection, periods[compare_label])
-    st.subheader(f"{place[0].upper() + place[1:]} · {area_text}")
+    st.subheader(f"{place[0].upper() + place[1:]} · {area_text[0].upper() + area_text[1:]}")
     if base_leases < MIN_LEASES or compare_leases < MIN_LEASES:
         st.warning(f"Too few leases to compare reliably ({base_leases} in {base_label}, {compare_leases} in {compare_label}).")
     else:
@@ -228,7 +236,7 @@ def render_rent():
     with left:
         st.subheader("2. Biggest rises by postcode")
         top, compared = biggest_increases(selection, periods[base_label], periods[compare_label])
-        st.caption(f"{base_label} → {compare_label}. Only postcodes with at least {MIN_LEASES} leases in both periods ({len(compared)} qualify).")
+        st.caption(f"{base_label} → {compare_label}. Only postcodes with at least {MIN_LEASES} leases in both periods ({len(compared)} {'qualifies' if len(compared) == 1 else 'qualify'}).")
         if top.empty:
             st.warning("No postcode has enough leases in both periods. Try a broader selection.")
         else:
@@ -338,8 +346,8 @@ def render_buy():
         later = [q for q in quarters if q > base_quarter]
         compare_quarter = st.selectbox("To", later, index=len(later) - 1, format_func=quarter_name)
 
-    selection = filter_sales(sales, dwelling_type, regions, include_low_sales)
-    reliable = filter_sales(sales, dwelling_type, regions, include_low_sales=False)
+    selection = filter_sales(sales, dwelling_type, postcodes, include_low_sales)
+    reliable = filter_sales(sales, dwelling_type, postcodes, include_low_sales=False)
     kind = "house" if dwelling_type.startswith("House") else "unit/townhouse"
 
     st.title("Where can you still afford to buy in Sydney?")
@@ -347,14 +355,29 @@ def render_buy():
                f"{quarter_name(quarters[0])} to {quarter_name(latest_quarter)} quarters. Sales data is published about six months after the quarter ends.")
 
     sydney = sydney_sales[sydney_sales["dwelling_type"] == dwelling_type].set_index("quarter")
-    base, latest = sydney.loc[base_quarter], sydney.loc[compare_quarter]
+    headline, place_name, note = sydney, "Greater Sydney", None
+    own = None
+    if len(postcodes) == 1:
+        postcode = postcodes[0]
+        own = filter_sales(sales, dwelling_type, [postcode], include_low_sales=True).set_index("quarter")
+        if base_quarter in own.index and compare_quarter in own.index:
+            headline, place_name = own, area_text
+            bands = own.loc[[base_quarter, compare_quarter], "sales_band"]
+            if (bands != "More than 30").any():
+                note = f"Postcode {postcode} had only 11–30 sales in at least one of these quarters, so treat its figures as less reliable."
+        else:
+            note = f"Postcode {postcode} doesn't have a published {kind} median for both quarters, so these headline figures are for all of Greater Sydney."
+    elif len(postcodes) > 1:
+        note = "Pick a single suburb to see its own prices. With several suburbs, the headline figures are for all of Greater Sydney, and the postcode charts below follow your selection."
+
+    base, latest = headline.loc[base_quarter], headline.loc[compare_quarter]
     nominal = percent_change(base["median_price"], latest["median_price"])
     inflation = percent_change(cpi_for_period(cpi, quarter_period(base_quarter)), cpi_for_period(cpi, quarter_period(compare_quarter)))
     real = real_percent_change(nominal, inflation)
 
-    st.subheader(f"{kind[0].upper() + kind[1:]} prices · Greater Sydney")
+    st.subheader(f"{kind[0].upper() + kind[1:]} prices · {place_name[0].upper() + place_name[1:]}")
     st.info(
-        f"The median {kind} in Greater Sydney sold for **{short_money(latest['median_price'])}** in the {quarter_name(compare_quarter)} quarter, "
+        f"The median {kind} in {place_name} sold for **{short_money(latest['median_price'])}** in the {quarter_name(compare_quarter)} quarter, "
         f"{'up' if nominal >= 0 else 'down'} **{abs(nominal):.1f}%** from {short_money(base['median_price'])} in {quarter_name(base_quarter)}. "
         f"Prices overall in Sydney (CPI) rose {inflation:.1f}% over the same time, so after inflation {kind} prices "
         f"{'rose' if real >= 0 else 'fell'} {abs(real):.1f}%.\n\n"
@@ -370,22 +393,35 @@ def render_buy():
                 help=f"Household income before tax to buy the median {kind} with your deposit and rate, with repayments at 30% of income over {LOAN_YEARS} years.")
     col4.metric("Your price limit", short_money(max_price),
                 help="From your income, deposit and interest rate, or the maximum price you set.")
-    if regions:
-        st.caption("These headline figures are for all of Greater Sydney, because the report doesn't publish regional totals. The postcode charts below follow your region filter.")
+    if note:
+        st.caption(note)
 
     st.divider()
-    st.subheader(f"1. Greater Sydney median {kind} price by quarter")
+    st.subheader(f"1. Median {kind} price by quarter")
     trend = sydney.reset_index()
     trend["quarter_end"] = pd.to_datetime(trend["quarter_end"])
+    has_own_line = own is not None and not own.empty
     fig = go.Figure(go.Scatter(
-        x=trend["quarter_end"], y=trend["median_price"], mode="lines+markers",
-        line=dict(color=ACCENT, width=3), marker=dict(size=8, color=ACCENT),
+        x=trend["quarter_end"], y=trend["median_price"], mode="lines+markers", name="Greater Sydney",
+        line=dict(color=MUTED if has_own_line else ACCENT, width=2 if has_own_line else 3),
+        marker=dict(size=8, color=MUTED if has_own_line else ACCENT),
         customdata=trend[["quarter", "sales"]],
-        hovertemplate="%{customdata[0]}<br>Median: $%{y:,.0f}<br>%{customdata[1]:,.0f} sales<extra></extra>",
+        hovertemplate="Greater Sydney, %{customdata[0]}<br>Median: $%{y:,.0f}<br>%{customdata[1]:,.0f} sales<extra></extra>",
     ))
+    if has_own_line:
+        local = own.reset_index()
+        local["quarter_end"] = pd.to_datetime(local["quarter_end"])
+        fig.add_trace(go.Scatter(
+            x=local["quarter_end"], y=local["median_price"], mode="lines+markers", name=f"Postcode {postcodes[0]}",
+            line=dict(color=ACCENT, width=3), marker=dict(size=8, color=ACCENT),
+            customdata=local[["quarter", "sales_band"]],
+            hovertemplate=f"Postcode {postcodes[0]}, %{{customdata[0]}}<br>Median: $%{{y:,.0f}}<br>Sales: %{{customdata[1]}}<extra></extra>",
+        ))
+        fig.update_layout(legend=dict(orientation="h", y=1.08, x=0), hovermode="x unified")
     fig.update_layout(yaxis_tickprefix="$", yaxis_tickformat=",.0f")
     st.plotly_chart(style_figure(fig, 360), width="stretch")
-    st.caption("Each point is the official median for all sales settled in that quarter.")
+    st.caption("Each point is the official median for all sales settled in that quarter."
+               + (" Gaps mean too few sales that quarter for a median to be published." if has_own_line else ""))
 
     st.divider()
     left, right = st.columns(2)
@@ -393,7 +429,7 @@ def render_buy():
         st.subheader("2. Biggest price rises by postcode")
         top, compared = biggest_price_rises(reliable, base_quarter, compare_quarter)
         st.caption(f"{quarter_name(base_quarter)} → {quarter_name(compare_quarter)}. Only postcodes with more than 30 sales in both quarters "
-                   f"({len(compared)} qualify). Single-quarter postcode medians move around a lot, so treat these as indicative.")
+                   f"({len(compared)} {'qualifies' if len(compared) == 1 else 'qualify'}). Single-quarter postcode medians move around a lot, so treat these as indicative.")
         if top.empty:
             st.warning("No postcode has more than 30 sales in both quarters for this selection.")
         else:
