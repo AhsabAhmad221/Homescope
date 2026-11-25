@@ -19,6 +19,7 @@ An interactive Streamlit dashboard with two modes:
 | Filters | Type of place, bedrooms, region | House (non-strata) or unit/townhouse (strata), region |
 | Budget | Weekly maximum, or income with the 30% rental-stress rule | Maximum price, or income + deposit + interest rate, with repayments capped at 30% of income |
 | Headline | Median rent change, before and after inflation | Greater Sydney median price change, before and after inflation |
+| Income needed | Yearly income needed for the median rent to be 30% of income | Household income needed to buy the median with your deposit and rate, with repayments at 30% of income |
 | Chart 1 | Monthly median rent with a 3-month rolling median | Greater Sydney median price by quarter |
 | Chart 2 | Biggest rent rises by postcode (30+ leases in both periods) | Biggest price rises by postcode (more than 30 sales in both quarters) |
 | Chart 3 | Cheapest postcodes within budget | Postcodes with a median under your price limit |
@@ -45,6 +46,7 @@ Regions are labelled with example suburbs, e.g. *South West (Liverpool, Leppingt
 | Unit/townhouse (strata) | $751k | $855k | +13.8% | +3.1% |
 
 - **The cheapest areas are rising fastest.** The biggest 1-bed rent rises were in Bankstown (+52%), Fairfield (+38%) and St Marys (+36%). For house prices, Mount Druitt rose 47% ($665k → $980k).
+- **What you'd need to earn.** Renting the median 2-bed unit ($800/week) at 30% of income takes about **$139k a year**. Buying the median Sydney unit ($855k) with a $100k deposit at 6.75% takes about **$196k a year**, and the median house ($1.55M) about **$376k**.
 - **A typical young buyer is priced out of houses.** On $120k household income with a $100k deposit at 6.75%, keeping repayments at 30% of income allows a price of about $563k. No Sydney postcode has a median house price that low: the cheapest is Tahmoor at $860k. Only 8 of 101 postcodes have a median unit price under the limit, led by Fairfield ($490k), Mount Druitt ($499k) and Guildford ($506k).
 - **Location matters more than size for renters.** A 3-bed house ($740) rents for less than a 2-bed unit ($800), because houses are concentrated in cheaper outer suburbs.
 
@@ -63,7 +65,7 @@ ABS postcode files ──────────► build_postcode_lookup.py �
 | `clean_sales.py` | Reads 13 quarterly sales tables, turns suppressed values (`s`, `-`) into sales bands, blocks duplicate quarters, flags bulk-sale distortions, keeps Greater Sydney |
 | `analysis.py` | All calculations (medians, trends, rankings, inflation, mortgage maths), kept separate from the page so they can be tested |
 | `app.py` | The Streamlit dashboard |
-| `tests/test_pipeline.py` | 19 pytest tests |
+| `tests/test_pipeline.py` | 22 pytest tests |
 
 ### Data quality
 

@@ -16,7 +16,10 @@ from analysis import (
     cpi_for_period,
     filter_rentals,
     filter_sales,
+    income_needed_to_buy,
+    income_needed_to_rent,
     monthly_trend,
+    parse_money,
     percent_change,
     period_median,
     prepare_rent_data,
@@ -36,6 +39,10 @@ LOAN_YEARS = 30
 ACCENT = "#2a78d6"
 MUTED = "#a3a19b"
 GRID = "rgba(128,128,128,0.18)"
+TREND_COLOURS = {
+    "dark": {"monthly": "rgba(242,242,242,0.65)", "rolling": "#2ee6d6"},
+    "light": {"monthly": "#bdbdbd", "rolling": "#00a89c"},
+}
 
 st.set_page_config(page_title="Sydney Housing Dashboard", page_icon="🏠", layout="wide")
 
@@ -57,6 +64,29 @@ def short_money(value):
     if value >= 1_000_000:
         return f"${value / 1_000_000:.2f}M"
     return f"${value / 1000:,.0f}k"
+
+
+def theme_type():
+    try:
+        return "dark" if st.context.theme.type == "dark" else "light"
+    except AttributeError:
+        return "light"
+
+
+def reformat_money(key):
+    value = parse_money(st.session_state[key])
+    if value is not None:
+        st.session_state[key] = f"{value:,.0f}"
+
+
+def money_input(label, default, key):
+    if key not in st.session_state:
+        st.session_state[key] = f"{default:,.0f}"
+    value = parse_money(st.text_input(label, key=key, on_change=reformat_money, args=(key,)))
+    if value is None:
+        st.error(f"Please enter a number, e.g. {default:,.0f}")
+        return default
+    return value
 
 
 def short_count(n):
@@ -123,7 +153,7 @@ def render_rent():
         budget_mode = st.radio("Set my budget by", ["Weekly amount", "My income (30% rule)"], horizontal=True)
         budget_unit = "per person" if per_bedroom else "per week"
         if budget_mode == "My income (30% rule)":
-            income = st.number_input("Weekly income before tax ($)", min_value=0, max_value=10_000, value=1_000, step=50)
+            income = money_input("Weekly income before tax ($)", 1_000, "rent_income")
             budget = income * RENT_STRESS_SHARE
             st.caption(f"Spending more than 30% of income on rent is a common benchmark for rental stress. "
                        f"Your budget: **{money(budget)} {budget_unit}**. Indicative only, not financial advice.")
@@ -160,28 +190,33 @@ def render_rent():
             f"Median {rent_word} for a {place} in {area_text} {'rose' if nominal >= 0 else 'fell'} **{abs(nominal):.1f}%**, "
             f"from **{money(base_median)}** to **{money(compare_median)}** a week ({base_label} → {compare_label}). "
             f"Prices overall in Sydney (CPI) rose {inflation:.1f}% over the same time, "
-            f"so after inflation rents {'rose' if real >= 0 else 'fell'} {abs(real):.1f}%."
+            f"so after inflation rents {'rose' if real >= 0 else 'fell'} {abs(real):.1f}%.\n\n"
+            f"To keep {money(compare_median)} a week at 30% of income, {'each person' if per_bedroom else 'you'} would need to earn about "
+            f"**{money(income_needed_to_rent(compare_median))} a year** ({money(compare_median / RENT_STRESS_SHARE)} a week) before tax."
         )
-        col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col5, col4 = st.columns(5)
         col1.metric(f"Median {rent_word}", money(compare_median), f"{money(compare_median - base_median)} vs {base_label.split(' (')[0]}",
                     delta_color="inverse", help=compare_label)
         col2.metric("Change", f"{nominal:+.1f}%")
-        col3.metric("Change after inflation", f"{real:+.1f}%")
-        col4.metric("Leases behind these medians", f"{short_count(base_leases)} → {short_count(compare_leases)}",
+        col3.metric("After inflation", f"{real:+.1f}%")
+        col5.metric("Income needed", f"{short_money(income_needed_to_rent(compare_median))}/yr",
+                    help="Yearly income before tax so the median rent is 30% of income, a common benchmark for rental stress.")
+        col4.metric("Leases", f"{short_count(base_leases)} → {short_count(compare_leases)}",
                     help=f"{base_leases:,} leases in {base_label}, {compare_leases:,} in {compare_label}")
 
     st.divider()
     st.subheader(f"1. How the median {rent_word} has moved")
     trend = monthly_trend(selection)
+    colours = TREND_COLOURS[theme_type()]
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=trend["month"], y=trend["median_rent"], name="Monthly median", mode="lines+markers",
-        line=dict(color=MUTED, width=1.5), marker=dict(size=8, color=MUTED), customdata=trend[["leases"]],
+        line=dict(color=colours["monthly"], width=1.5), marker=dict(size=8, color=colours["monthly"]), customdata=trend[["leases"]],
         hovertemplate="%{x|%b %Y}<br>Monthly median: $%{y:,.0f}<br>%{customdata[0]:,} leases<extra></extra>",
     ))
     fig.add_trace(go.Scatter(
         x=trend["month"], y=trend["rolling_median"], name="3-month rolling median", mode="lines",
-        line=dict(color=ACCENT, width=3), customdata=trend[["rolling_leases"]],
+        line=dict(color=colours["rolling"], width=3), customdata=trend[["rolling_leases"]],
         hovertemplate="%{x|%b %Y}<br>3-month median: $%{y:,.0f}<br>%{customdata[0]:,} leases<extra></extra>",
     ))
     fig.update_layout(hovermode="x unified", legend=dict(orientation="h", y=1.08, x=0), yaxis_tickprefix="$")
@@ -224,17 +259,21 @@ def render_rent():
             else:
                 cheapest = cheapest_overall.iloc[0]
                 tip = "" if per_bedroom else " Try the share-house option in the sidebar, or fewer bedrooms."
-                st.warning(f"Nothing within {money(budget)}. The cheapest postcode is {cheapest['area']} at {money(cheapest['median_rent'])}.{tip}")
+                st.warning(f"Nothing within {money(budget)}. The cheapest postcode is {cheapest['area']} at {money(cheapest['median_rent'])} a week, "
+                           f"which needs an income of about {money(income_needed_to_rent(cheapest['median_rent']))} a year.{tip}")
         else:
+            affordable = affordable.assign(income_needed=income_needed_to_rent(affordable["median_rent"]).round(-2))
             chart = affordable.head(15).sort_values("median_rent", ascending=False)
             st.plotly_chart(horizontal_bars(
                 chart["area"], chart["median_rent"], chart["median_rent"].map(money),
-                chart[["leases", "region", "suburbs"]],
-                "<b>%{y}</b><br>%{customdata[2]}<br>%{customdata[1]}<br>Median: $%{x:,.0f}<br>%{customdata[0]:,} leases<extra></extra>",
+                chart[["leases", "region", "suburbs", "income_needed"]],
+                "<b>%{y}</b><br>%{customdata[2]}<br>%{customdata[1]}<br>Median: $%{x:,.0f} a week<br>"
+                "Income needed: $%{customdata[3]:,.0f} a year<br>%{customdata[0]:,} leases<extra></extra>",
             ), width="stretch")
             with st.expander("All postcodes within budget"):
                 show_table(affordable.rename(columns={"area": "Postcode", "suburbs": "Suburbs", "region": "Region",
-                                                      "median_rent": "Median ($)", "leases": "Leases"}), "affordable_rent_postcodes.csv")
+                                                      "median_rent": "Median ($/week)", "leases": "Leases",
+                                                      "income_needed": "Income needed ($/year)"}), "affordable_rent_postcodes.csv")
 
     st.divider()
     with st.expander("Methodology and limitations"):
@@ -275,11 +314,11 @@ def render_buy():
         include_low_sales = st.toggle("Include postcodes with 11–30 sales (less reliable)", value=False)
 
         st.header("Your budget")
-        budget_mode = st.radio("Set my budget by", ["Income and deposit", "Maximum price"], horizontal=True)
-        if budget_mode == "Income and deposit":
-            income = st.number_input("Household income before tax ($ a year)", min_value=0, max_value=2_000_000, value=120_000, step=5_000)
-            deposit = st.number_input("Deposit ($)", min_value=0, max_value=5_000_000, value=100_000, step=5_000)
-            rate = st.number_input("Interest rate (% a year)", min_value=0.0, max_value=15.0, value=DEFAULT_INTEREST_RATE, step=0.05)
+        deposit = money_input("Deposit ($)", 100_000, "buy_deposit")
+        rate = st.number_input("Interest rate (% a year)", min_value=0.0, max_value=15.0, value=DEFAULT_INTEREST_RATE, step=0.05)
+        budget_mode = st.radio("Set my price limit by", ["My income", "Maximum price"], horizontal=True)
+        if budget_mode == "My income":
+            income = money_input("Household income before tax ($ a year)", 120_000, "buy_income")
             budget = buying_budget(income, deposit, rate, LOAN_YEARS)
             max_price = budget["price"]
             st.caption(
@@ -289,7 +328,8 @@ def render_buy():
                 "assessing loans, so a lender may approve less."
             )
         else:
-            max_price = st.slider("Maximum price ($)", min_value=300_000, max_value=4_000_000, value=900_000, step=25_000, format="$%d")
+            max_price = st.select_slider("Maximum price", options=list(range(300_000, 4_000_001, 25_000)), value=900_000,
+                                         format_func=lambda v: f"${v:,}")
 
         st.header("Compare")
         same_quarter_earlier = [q for q in quarters[:-1] if q.endswith(latest_quarter[-2:])]
@@ -317,13 +357,17 @@ def render_buy():
         f"The median {kind} in Greater Sydney sold for **{short_money(latest['median_price'])}** in the {quarter_name(compare_quarter)} quarter, "
         f"{'up' if nominal >= 0 else 'down'} **{abs(nominal):.1f}%** from {short_money(base['median_price'])} in {quarter_name(base_quarter)}. "
         f"Prices overall in Sydney (CPI) rose {inflation:.1f}% over the same time, so after inflation {kind} prices "
-        f"{'rose' if real >= 0 else 'fell'} {abs(real):.1f}%."
+        f"{'rose' if real >= 0 else 'fell'} {abs(real):.1f}%.\n\n"
+        f"To buy at that price with your {money(deposit)} deposit at {rate:.2f}%, keeping repayments at 30% of income, "
+        f"you'd need a household income of about **{money(income_needed_to_buy(latest['median_price'], deposit, rate, LOAN_YEARS))} a year** before tax."
     )
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric(f"Median {kind} price", short_money(latest["median_price"]), f"{short_money(latest['median_price'] - base['median_price'])} vs {quarter_name(base_quarter)}",
+    col1, col2, col3, col5, col4 = st.columns(5)
+    col1.metric("Median price", short_money(latest["median_price"]), f"{short_money(latest['median_price'] - base['median_price'])} vs {quarter_name(base_quarter)}",
                 delta_color="inverse", help=quarter_name(compare_quarter))
     col2.metric("Change", f"{nominal:+.1f}%")
-    col3.metric("Change after inflation", f"{real:+.1f}%")
+    col3.metric("After inflation", f"{real:+.1f}%")
+    col5.metric("Income needed", f"{short_money(income_needed_to_buy(latest['median_price'], deposit, rate, LOAN_YEARS))}/yr",
+                help=f"Household income before tax to buy the median {kind} with your deposit and rate, with repayments at 30% of income over {LOAN_YEARS} years.")
     col4.metric("Your price limit", short_money(max_price),
                 help="From your income, deposit and interest rate, or the maximum price you set.")
     if regions:
@@ -378,19 +422,26 @@ def render_buy():
             else:
                 cheapest = cheapest_overall.iloc[0]
                 tip = " Try units/townhouses, a bigger deposit, or switching on postcodes with fewer sales." if kind == "house" else " Try a bigger deposit, or switching on postcodes with fewer sales."
-                st.warning(f"No postcode has a median under {short_money(max_price)}. The cheapest is {cheapest['area']} at {short_money(cheapest['median_price'])}.{tip}")
+                needed = income_needed_to_buy(cheapest["median_price"], deposit, rate, LOAN_YEARS)
+                st.warning(f"No postcode has a median under {short_money(max_price)}. The cheapest is {cheapest['area']} at {short_money(cheapest['median_price'])}, "
+                           f"which needs a household income of about {money(needed)} a year with your deposit.{tip}")
         else:
+            affordable = affordable.assign(
+                income_needed=[round(income_needed_to_buy(p, deposit, rate, LOAN_YEARS), -2) for p in affordable["median_price"]]
+            )
             chart = affordable.head(15).sort_values("median_price", ascending=False)
             colors = [ACCENT if band == "More than 30" else MUTED for band in chart["sales_band"]]
             st.plotly_chart(horizontal_bars(
                 chart["area"], chart["median_price"], chart["median_price"].map(short_money),
-                chart[["region", "suburbs", "sales_band"]],
-                "<b>%{y}</b><br>%{customdata[1]}<br>%{customdata[0]}<br>Median: $%{x:,.0f}<br>Sales: %{customdata[2]}<extra></extra>",
+                chart[["region", "suburbs", "sales_band", "income_needed"]],
+                "<b>%{y}</b><br>%{customdata[1]}<br>%{customdata[0]}<br>Median: $%{x:,.0f}<br>"
+                "Income needed: $%{customdata[3]:,.0f} a year<br>Sales: %{customdata[2]}<extra></extra>",
                 colors=colors,
             ), width="stretch")
             with st.expander("All postcodes within your limit"):
-                show_table(affordable[["area", "suburbs", "region", "median_price", "lower_quartile", "upper_quartile", "sales_band"]].rename(columns={
+                show_table(affordable[["area", "suburbs", "region", "median_price", "income_needed", "lower_quartile", "upper_quartile", "sales_band"]].rename(columns={
                     "area": "Postcode", "suburbs": "Suburbs", "region": "Region", "median_price": "Median ($)",
+                    "income_needed": "Income needed ($/year)",
                     "lower_quartile": "Lower quartile ($)", "upper_quartile": "Upper quartile ($)", "sales_band": "Sales",
                 }), "affordable_buy_postcodes.csv")
 

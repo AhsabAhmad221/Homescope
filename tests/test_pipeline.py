@@ -228,3 +228,26 @@ def test_bulk_sale_distortion_is_flagged():
         }
     )
     assert flag_distorted_medians(prices)["distorted"].tolist() == [False, False, False, True]
+
+
+def test_parse_money_accepts_commas_and_dollar_signs():
+    from analysis import parse_money
+
+    assert parse_money("$120,000") == 120000
+    assert parse_money("1 000") == 1000
+    assert parse_money("abc") is None
+    assert parse_money("-5") is None
+
+
+def test_income_needed_to_buy_reverses_the_budget_calculation():
+    from analysis import buying_budget, income_needed_to_buy
+
+    budget = buying_budget(annual_income=120_000, deposit=100_000, annual_rate_percent=6.75, years=30)
+    assert round(income_needed_to_buy(budget["price"], 100_000, 6.75, 30)) == 120_000
+    assert income_needed_to_buy(400_000, 500_000, 6.75) == 0
+
+
+def test_income_needed_to_rent_uses_the_30_percent_rule():
+    from analysis import income_needed_to_rent
+
+    assert income_needed_to_rent(600) == 104_000

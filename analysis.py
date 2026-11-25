@@ -191,3 +191,33 @@ def affordable_sales(sales, quarter, max_price):
     in_quarter = sales[sales["quarter"] == quarter]
     affordable = in_quarter[in_quarter["median_price"] <= max_price].sort_values("median_price")
     return affordable, len(in_quarter)
+
+
+def parse_money(text):
+    cleaned = str(text).replace("$", "").replace(",", "").replace(" ", "").strip()
+    if not cleaned:
+        return None
+    try:
+        value = float(cleaned)
+    except ValueError:
+        return None
+    return value if value >= 0 else None
+
+
+def monthly_repayment(loan, annual_rate_percent, years=30):
+    months = years * 12
+    monthly_rate = annual_rate_percent / 100 / 12
+    if loan <= 0:
+        return 0.0
+    if monthly_rate == 0:
+        return loan / months
+    return loan * monthly_rate / (1 - (1 + monthly_rate) ** -months)
+
+
+def income_needed_to_buy(price, deposit, annual_rate_percent, years=30, share=RENT_STRESS_SHARE):
+    repayment = monthly_repayment(price - deposit, annual_rate_percent, years)
+    return repayment * 12 / share
+
+
+def income_needed_to_rent(weekly_rent, share=RENT_STRESS_SHARE):
+    return weekly_rent / share * 52
