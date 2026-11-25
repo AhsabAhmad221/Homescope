@@ -17,12 +17,14 @@ An interactive Streamlit dashboard with two modes:
 | | Rent | Buy |
 |---|---|---|
 | Filters | Suburbs, type of place, bedrooms | Suburbs, house (non-strata) or unit/townhouse (strata) |
-| Budget | Weekly maximum, or income with the 30% rental-stress rule | Maximum price, or income + deposit + interest rate, with repayments capped at 30% of income |
+| Budget | Weekly maximum, or income with the 30% rental-stress rule | Income, deposit and interest rate give two limits: **comfortable** (repayments at 30% of income) and **bank's maximum** (an estimate of what a lender might approve). Or set your own price |
 | Headline | Median rent change, before and after inflation | Greater Sydney median price change, before and after inflation |
 | Income needed | Yearly income needed for the median rent to be 30% of income | Household income needed to buy the median with your deposit and rate, with repayments at 30% of income |
 | Chart 1 | Monthly median rent with a 3-month rolling median | Greater Sydney median price by quarter |
 | Chart 2 | Biggest rent rises by postcode (30+ leases in both periods) | Biggest price rises by postcode (more than 30 sales in both quarters) |
 | Chart 3 | Cheapest postcodes within budget | Postcodes with a median under your price limit |
+| Borrowing power | | Take-home pay (2026–27 tax), living costs and debts tested at your rate + APRA's 3% buffer, capped at 6× income and 95% loan-to-value. Shows which limit applies, monthly repayments and a lenders mortgage insurance warning above 80% |
+| Homes for sale | | Live listings from the Domain API for a chosen suburb under your limit (when an API key is set), plus links to the same search on Domain and realestate.com.au |
 | Extras | Share-house mode (estimated cost per bedroom) | Option to include postcodes with 11–30 sales, shown as less reliable |
 
 **Search by suburb.** Type any of 826 Greater Sydney suburbs. Because both datasets are published by postcode, each suburb maps to its postcode, and the app says what that postcode covers (e.g. *2200 covers Bankstown, Condell Park*). Pick one suburb in Buy mode to see that postcode's own median price, trend and income needed next to Greater Sydney. Every table can be downloaded as CSV.
@@ -63,9 +65,10 @@ ABS postcode files ──────────► build_postcode_lookup.py �
 | `build_postcode_lookup.py` | Uses ABS mesh-block files to give each postcode its suburb names, main region, and whether it is in Greater Sydney |
 | `clean_data.py` | Finds the real header row in each bond file, standardises columns, blocks double-counted months, removes invalid rows with a report, keeps Greater Sydney, saves a compressed CSV |
 | `clean_sales.py` | Reads 13 quarterly sales tables, turns suppressed values (`s`, `-`) into sales bands, blocks duplicate quarters, flags bulk-sale distortions, keeps Greater Sydney |
-| `analysis.py` | All calculations (medians, trends, rankings, inflation, mortgage maths), kept separate from the page so they can be tested |
+| `analysis.py` | All calculations (medians, trends, rankings, inflation, tax, mortgage and borrowing maths), kept separate from the page so they can be tested |
+| `listings.py` | Domain API client: OAuth sign-in, listing search, turning the response into simple records, and search links for Domain and realestate.com.au |
 | `app.py` | The Streamlit dashboard |
-| `tests/test_pipeline.py` | 22 pytest tests |
+| `tests/test_pipeline.py` | 30 pytest tests (the Domain API is simulated, so tests run offline) |
 
 ### Data quality
 
@@ -94,7 +97,8 @@ ABS postcode files ──────────► build_postcode_lookup.py �
 - **No double counting.** Both pipelines stop with an error if a month or quarter appears in two files.
 - **Greater Sydney** follows the ABS Greater Capital City Statistical Area (2021), which includes the Central Coast.
 - **Inflation** uses the ABS quarterly All Groups CPI for Sydney.
-- **Buying budget.** Monthly repayments are capped at 30% of gross household income. The loan is the amount those repayments cover over 30 years at the chosen rate (default 6.75%, about the average owner-occupier variable rate in November 2026), plus the deposit.
+- **Comfortable limit.** Monthly repayments are capped at 30% of gross household income. The loan is the amount those repayments cover over 30 years at the chosen rate (default 6.75%, about the average owner-occupier variable rate in November 2026), plus the deposit.
+- **Bank's maximum (estimate).** The lowest of three limits: (1) serviceability, meaning take-home pay after 2026–27 income tax, the low income tax offset and the 2% Medicare levy, minus living costs, loan repayments and 3.8% of credit card limits, tested at the rate plus APRA's 3 percentage-point buffer; (2) 6× gross income, because APRA limits loans at a debt-to-income ratio of 6 or more to 20% of new lending; (3) 95% of the price.
 
 ## Limitations
 
@@ -107,11 +111,22 @@ ABS postcode files ──────────► build_postcode_lookup.py �
 - No bedroom counts. "Strata" mixes 1-bed units and 3-bed townhouses, and some Torrens-title townhouses count as non-strata.
 - Sales data is published about six months after the quarter ends.
 - Single-quarter postcode medians are volatile, because they depend on which properties happened to sell.
-- The calculator is indicative, not financial advice. It ignores stamp duty, fees, lenders mortgage insurance, other debts and lender assessment buffers.
+- Both budget figures are indicative, not financial advice. The bank estimate uses your own living-cost figure (lenders use their own benchmarks), treats all income as salary, ignores the Medicare levy low-income reduction, and leaves out stamp duty, fees and lenders mortgage insurance.
 
 **Both**
 - Data is by postcode, not suburb. Suburb names are labels for the postcode area.
 - No information on size, condition or exact location.
+
+## Live listings from Domain (optional)
+
+Without a key, the app shows buttons that open Domain and realestate.com.au already filtered to the suburb, property type and price limit. To show live listings inside the app:
+
+1. Register at [developer.domain.com.au](https://developer.domain.com.au), create a project, and add the **Agents & Listings** API package.
+2. Create an **OAuth client** (client credentials) and copy the client ID and secret.
+3. Locally: copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste them in. That file is gitignored, so never commit it.
+4. On Streamlit Community Cloud: paste the same two lines into the app's **Settings → Secrets**.
+
+Before making live listings public, check Domain's API terms. They ask for a "powered by Domain" logo, usage stats reported back to Domain, and no paywall or login in front of agent contact details. They also advise against storing listing data, so the app only caches results in memory for 10 minutes.
 
 ## Run it locally
 

@@ -226,3 +226,60 @@ def income_needed_to_buy(price, deposit, annual_rate_percent, years=30, share=RE
 
 def income_needed_to_rent(weekly_rent, share=RENT_STRESS_SHARE):
     return weekly_rent / share * 52
+
+
+TAX_BRACKETS_2026_27 = [(18_200, 0.0), (45_000, 0.15), (135_000, 0.30), (190_000, 0.37), (float("inf"), 0.45)]
+MEDICARE_LEVY = 0.02
+ASSESSMENT_BUFFER = 3.0
+DTI_CAP = 6.0
+MAX_LVR = 0.95
+CARD_LIMIT_MONTHLY_SHARE = 0.038
+
+
+def income_tax(gross_income, brackets=TAX_BRACKETS_2026_27):
+    tax, lower = 0.0, 0.0
+    for upper, rate in brackets:
+        if gross_income > lower:
+            tax += (min(gross_income, upper) - lower) * rate
+        lower = upper
+    return tax
+
+
+def low_income_tax_offset(gross_income):
+    if gross_income <= 37_500:
+        return 700.0
+    if gross_income <= 45_000:
+        return 700 - (gross_income - 37_500) * 0.05
+    if gross_income <= 66_667:
+        return max(0.0, 325 - (gross_income - 45_000) * 0.015)
+    return 0.0
+
+
+def take_home_pay(gross_income):
+    tax = max(0.0, income_tax(gross_income) - low_income_tax_offset(gross_income))
+    return gross_income - tax - gross_income * MEDICARE_LEVY
+
+
+def bank_borrowing_power(gross_income, deposit, annual_rate_percent, living_expenses_monthly,
+                         debt_repayments_monthly=0, credit_card_limits=0, years=30):
+    card_repayments = credit_card_limits * CARD_LIMIT_MONTHLY_SHARE
+    surplus = take_home_pay(gross_income) / 12 - living_expenses_monthly - debt_repayments_monthly - card_repayments
+    limits = {
+        "serviceability": max_loan(surplus, annual_rate_percent + ASSESSMENT_BUFFER, years) if surplus > 0 else 0.0,
+        "debt-to-income cap": max(0.0, DTI_CAP * gross_income - credit_card_limits),
+        "deposit (95% LVR)": deposit * MAX_LVR / (1 - MAX_LVR),
+    }
+    binding = min(limits, key=limits.get)
+    loan = limits[binding]
+    price = loan + deposit
+    repayment = monthly_repayment(loan, annual_rate_percent, years)
+    return {
+        "loan": loan,
+        "price": price,
+        "binding": binding,
+        "limits": limits,
+        "monthly_surplus": surplus,
+        "monthly_repayment": repayment,
+        "repayment_share": repayment * 12 / gross_income if gross_income else 0.0,
+        "lvr": loan / price if price else 0.0,
+    }

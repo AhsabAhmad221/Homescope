@@ -1,14 +1,19 @@
+import os
+
 import pandas as pd
 import plotly.graph_objects as go
+import requests
 import streamlit as st
 
 from analysis import (
+    ASSESSMENT_BUFFER,
     BEDROOM_GROUPS,
     MIN_LEASES,
     RENT_STRESS_SHARE,
     add_rent_measure,
     affordable_areas,
     affordable_sales,
+    bank_borrowing_power,
     biggest_increases,
     biggest_price_rises,
     build_periods,
@@ -28,7 +33,9 @@ from analysis import (
     real_percent_change,
     describe_selection,
     suburb_options,
+    take_home_pay,
 )
+from listings import domain_search_url, realestate_search_url, search_listings
 
 RENT_PATH = "data/processed/rent_clean.csv.gz"
 SALES_PATH = "data/processed/sales_postcode_quarterly.csv"
@@ -89,6 +96,19 @@ def money_input(label, default, key):
         st.error(f"Please enter a number, e.g. {default:,.0f}")
         return default
     return value
+
+
+def domain_credentials():
+    try:
+        client_id, client_secret = st.secrets["DOMAIN_CLIENT_ID"], st.secrets["DOMAIN_CLIENT_SECRET"]
+    except Exception:
+        client_id, client_secret = os.environ.get("DOMAIN_CLIENT_ID"), os.environ.get("DOMAIN_CLIENT_SECRET")
+    return (client_id, client_secret) if client_id and client_secret else None
+
+
+@st.cache_data(ttl=600, show_spinner="Loading listings from Domain...")
+def cached_listings(client_id, client_secret, suburb, postcode, dwelling_type, max_price, min_bedrooms):
+    return search_listings(client_id, client_secret, suburb, postcode, dwelling_type, max_price, min_bedrooms)
 
 
 def short_count(n):
@@ -322,22 +342,26 @@ def render_buy():
         include_low_sales = st.toggle("Include postcodes with 11–30 sales (less reliable)", value=False)
 
         st.header("Your budget")
+        income = money_input("Household income before tax ($ a year)", 120_000, "buy_income")
         deposit = money_input("Deposit ($)", 100_000, "buy_deposit")
         rate = st.number_input("Interest rate (% a year)", min_value=0.0, max_value=15.0, value=DEFAULT_INTEREST_RATE, step=0.05)
-        budget_mode = st.radio("Set my price limit by", ["My income", "Maximum price"], horizontal=True)
-        if budget_mode == "My income":
-            income = money_input("Household income before tax ($ a year)", 120_000, "buy_income")
-            budget = buying_budget(income, deposit, rate, LOAN_YEARS)
-            max_price = budget["price"]
-            st.caption(
-                f"Repayments capped at 30% of income: **{money(budget['monthly_repayment'])}/month** over {LOAN_YEARS} years "
-                f"supports a loan of about **{short_money(budget['loan'])}**, so a price up to **{short_money(max_price)}**. "
-                "Indicative only, not financial advice. Excludes stamp duty, fees and the buffer banks add when "
-                "assessing loans, so a lender may approve less."
-            )
+        with st.expander("Living costs and debts (for the bank estimate)"):
+            living = money_input("Living expenses ($ a month)", 2_500, "buy_living")
+            debts = money_input("Other loan repayments ($ a month)", 0, "buy_debts")
+            st.caption("Car loans, personal loans, HECS/HELP, buy now pay later.")
+            cards = money_input("Total credit card limits ($)", 0, "buy_cards")
+        comfortable = buying_budget(income, deposit, rate, LOAN_YEARS)
+        bank = bank_borrowing_power(income, deposit, rate, living, debts, cards, LOAN_YEARS)
+        limit_mode = st.radio("Use as my price limit", ["Comfortable (30% of income)", "Bank's maximum (estimate)", "A price I choose"])
+        if limit_mode.startswith("Comfortable"):
+            max_price = comfortable["price"]
+        elif limit_mode.startswith("Bank"):
+            max_price = bank["price"]
         else:
             max_price = st.select_slider("Maximum price", options=list(range(300_000, 4_000_001, 25_000)), value=900_000,
                                          format_func=lambda v: f"${v:,}")
+        st.caption(f"Comfortable: **{short_money(comfortable['price'])}** · Bank's maximum: **{short_money(bank['price'])}**. "
+                   "Indicative only, not financial advice.")
 
         st.header("Compare")
         same_quarter_earlier = [q for q in quarters[:-1] if q.endswith(latest_quarter[-2:])]
@@ -395,6 +419,9 @@ def render_buy():
                 help="From your income, deposit and interest rate, or the maximum price you set.")
     if note:
         st.caption(note)
+
+    st.divider()
+    render_borrowing_power(income, deposit, rate, living, debts, cards, comfortable, bank)
 
     st.divider()
     st.subheader(f"1. Median {kind} price by quarter")
@@ -482,6 +509,10 @@ def render_buy():
                 }), "affordable_buy_postcodes.csv")
 
     st.divider()
+    cheapest_overall = affordable_sales(selection, latest_quarter, float("inf"))[0]
+    render_listings(dwelling_type, max_price, affordable if not affordable.empty else cheapest_overall)
+
+    st.divider()
     with st.expander("Methodology and limitations"):
         st.markdown(f"""
 **What the data is.** The NSW Rent and Sales Report publishes the median sale price for every postcode each quarter,
@@ -494,10 +525,18 @@ is not a true median. So every figure here is one official quarterly median, com
 **Reliability.** Rankings only use postcodes with more than 30 sales in both quarters. Postcodes with 11–30 sales
 are hidden unless you switch them on, and shown in grey.
 
-**The affordability calculator** caps repayments at 30% of gross household income, over {LOAN_YEARS} years at the
-interest rate you enter (default {DEFAULT_INTEREST_RATE}%, about the average owner-occupier variable rate in
-November 2026). It ignores stamp duty, legal fees, lenders mortgage insurance, other debts, and the extra buffer
-lenders add when assessing a loan. It's a starting point, not financial advice.
+**Comfortable limit** caps repayments at 30% of gross household income, over {LOAN_YEARS} years at the interest
+rate you enter (default {DEFAULT_INTEREST_RATE}%, about the average owner-occupier variable rate in November 2026).
+
+**Bank's maximum (estimate)** mimics how lenders assess a loan, and takes the lowest of three limits:
+- *Serviceability:* take-home pay (2026–27 tax rates, low income tax offset and 2% Medicare levy) minus your living
+  costs, loan repayments and 3.8% of credit card limits each month, tested at your rate plus APRA's {ASSESSMENT_BUFFER:.0f}% buffer.
+- *Debt-to-income:* APRA limits banks' loans at 6× income or more to 20% of new lending, so 6× gross income
+  (less card limits) is used as a ceiling.
+- *Deposit:* most lenders cap loans at 95% of the price.
+
+Real lenders use their own living-cost benchmarks, treat HECS and other income differently, and may lend less. Neither
+figure includes stamp duty, legal fees or lenders mortgage insurance. Indicative only, not financial advice.
 
 **Limitations.**
 - No bedroom counts: a 1-bed unit and a 3-bed townhouse are both "strata".
@@ -509,6 +548,91 @@ lenders add when assessing a loan. It's a starting point, not financial advice.
 **Sources.** NSW Rent and Sales Report, © State of New South Wales (Department of Communities and Justice), CC BY 4.0.
 Australian Bureau of Statistics ASGS 2021 and Consumer Price Index (CC BY 4.0). Not endorsed by the NSW Government.
 """)
+
+
+BINDING_EXPLANATIONS = {
+    "serviceability": "what's left of your take-home pay after living costs and debts, tested at {test_rate:.2f}% (your rate plus APRA's 3% buffer)",
+    "debt-to-income cap": "the 6× income cap: APRA limits banks' loans above 6 times income to 20% of new lending",
+    "deposit (95% LVR)": "your deposit: most lenders won't lend more than 95% of the price",
+}
+
+
+def render_borrowing_power(income, deposit, rate, living, debts, cards, comfortable, bank):
+    st.subheader("Your borrowing power")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Comfortable price", short_money(comfortable["price"]),
+              help="Repayments kept at 30% of gross income.")
+    c2.metric("Bank's maximum (estimate)", short_money(bank["price"]) if bank["loan"] > 0 else "–",
+              help="The most a lender might approve, using APRA's buffer and limits. See methodology.")
+    c3.metric("Loan-to-value at bank's maximum", f"{bank['lvr']:.0%}" if bank["loan"] > 0 else "–",
+              help="Loan as a share of the price. Above 80% usually means lenders mortgage insurance.")
+
+    if bank["loan"] <= 0:
+        st.warning("After tax, living costs and debts there's nothing left for loan repayments, so a bank is unlikely to lend. "
+                   "Check the figures under 'Living costs and debts' in the sidebar.")
+        return
+    reason = BINDING_EXPLANATIONS[bank["binding"]].format(test_rate=rate + ASSESSMENT_BUFFER)
+    share = bank["repayment_share"]
+    feel = "above the 30% comfort line, so it would be tight" if share > RENT_STRESS_SHARE else "within the 30% comfort line"
+    st.markdown(
+        f"A bank might lend about **{short_money(bank['loan'])}**, limited by {reason}. "
+        f"With your deposit that's a price up to **{short_money(bank['price'])}**. Repayments would be about "
+        f"**{money(bank['monthly_repayment'])} a month** at {rate:.2f}%, which is **{share:.0%} of your gross income**, {feel}."
+    )
+    if bank["lvr"] > 0.8:
+        st.caption("You'd be borrowing more than 80% of the price, which usually means paying lenders mortgage insurance (LMI) "
+                   "unless you qualify for a government deposit guarantee.")
+    st.caption(f"Take-home pay about {money(take_home_pay(income) / 12)} a month (2026–27 tax rates). After living costs and debts, "
+               f"about {money(max(bank['monthly_surplus'], 0))} a month is left for repayments. Estimate only: lenders use their own "
+               "expense benchmarks, and stamp duty and fees are extra.")
+
+
+def listing_suburbs(affordable):
+    if chosen:
+        picked = suburbs[suburbs["label"].isin(chosen)]
+        return list(zip(picked["suburb"], picked["postcode"]))
+    areas = affordable["area"].head(10) if not affordable.empty else pd.Series(dtype=str)
+    return [(area.split(" · ")[1], int(area.split(" · ")[0])) for area in areas]
+
+
+def render_listings(dwelling_type, max_price, affordable):
+    st.subheader(f"4. Homes for sale under {short_money(max_price)}")
+    options = listing_suburbs(affordable)
+    if not options:
+        st.caption("Pick a suburb in the sidebar, or raise your price limit, to see homes for sale.")
+        return
+    col1, col2 = st.columns([2, 1])
+    suburb, postcode = col1.selectbox("Suburb", options, format_func=lambda o: f"{o[0]} ({o[1]})")
+    min_bedrooms = col2.selectbox("Bedrooms", [0, 1, 2, 3, 4], format_func=lambda b: "Any" if b == 0 else f"{b}+")
+
+    credentials = domain_credentials()
+    if credentials:
+        try:
+            homes = cached_listings(*credentials, suburb, postcode, dwelling_type, max_price, min_bedrooms)
+        except requests.RequestException:
+            homes = None
+            st.warning("Couldn't load listings from Domain right now. Try again shortly, or use the links below.")
+        if homes == []:
+            st.info(f"No {dwelling_type.split(' (')[0].lower()} listings on Domain in {suburb} under {short_money(max_price)} right now.")
+        elif homes:
+            for row_start in range(0, len(homes), 3):
+                for column, home in zip(st.columns(3), homes[row_start:row_start + 3]):
+                    with column.container(border=True):
+                        if home["image"]:
+                            st.image(home["image"], width="stretch")
+                        st.markdown(f"**{home['price']}**  \n{home['address']}")
+                        specs = [f"{home[k]} {label}" for k, label in [("bedrooms", "bed"), ("bathrooms", "bath"), ("carspaces", "car")]
+                                 if home.get(k) is not None]
+                        st.caption(" · ".join(specs))
+                        if home["url"]:
+                            st.link_button("View on Domain", home["url"], width="stretch")
+            st.caption("Listings powered by Domain. Prices and availability change daily.")
+    links = st.columns(2)
+    links[0].link_button(f"See all on Domain", domain_search_url(suburb, postcode, dwelling_type, max_price), width="stretch")
+    links[1].link_button(f"See all on realestate.com.au", realestate_search_url(suburb, postcode, dwelling_type, max_price), width="stretch")
+    if not credentials:
+        st.caption("These links open each site's search already filtered to this suburb, property type and price limit. "
+                   "Live listings appear here once a Domain API key is added (see the README).")
 
 
 if mode == "Rent":

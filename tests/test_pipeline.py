@@ -268,3 +268,119 @@ def test_suburb_picker_maps_each_suburb_to_its_postcode():
     postcodes, short, covers = describe_selection(options, ["Glebe (2037)", "Bankstown (2200)"])
     assert postcodes == [2037, 2200]
     assert covers[2200] == "Bankstown, Condell Park"
+
+
+def test_income_tax_uses_2026_27_brackets():
+    from analysis import income_tax
+
+    assert income_tax(18_200) == 0
+    assert round(income_tax(50_000)) == 5_520
+    assert round(income_tax(135_000)) == 31_020
+    assert round(income_tax(200_000)) == 51_370 + 4_500
+
+
+def test_low_income_tax_offset_phases_out():
+    from analysis import low_income_tax_offset
+
+    assert low_income_tax_offset(30_000) == 700
+    assert low_income_tax_offset(45_000) == 325
+    assert low_income_tax_offset(50_000) == 250
+    assert low_income_tax_offset(80_000) == 0
+
+
+def test_bank_borrowing_power_takes_the_tightest_limit():
+    from analysis import bank_borrowing_power
+
+    small_deposit = bank_borrowing_power(120_000, 20_000, 6.75, 2_500)
+    assert small_deposit["binding"] == "deposit (95% LVR)"
+    assert round(small_deposit["loan"]) == 380_000
+    assert round(small_deposit["lvr"], 2) == 0.95
+
+    big_deposit = bank_borrowing_power(120_000, 1_000_000, 6.75, 2_500)
+    assert big_deposit["binding"] == "serviceability"
+    assert big_deposit["loan"] < 6 * 120_000
+
+    no_surplus = bank_borrowing_power(60_000, 100_000, 6.75, 10_000)
+    assert no_surplus["loan"] == 0
+
+
+SAMPLE_DOMAIN_RESPONSE = [
+    {
+        "type": "PropertyListing",
+        "listing": {
+            "id": 2013958589,
+            "priceDetails": {"displayPrice": "$550,000"},
+            "media": [{"category": "Image", "url": "https://bucket-api.domain.com.au/v1/bucket/image/1"}],
+            "propertyDetails": {"propertyType": "ApartmentUnitFlat", "bathrooms": 1, "bedrooms": 2, "carspaces": 1,
+                                "displayableAddress": "5/12 Example Street, Bankstown"},
+            "headline": "Bright two-bedroom unit",
+            "listingSlug": "5-12-example-street-bankstown-nsw-2200-2013958589",
+        },
+    },
+    {
+        "type": "Project",
+        "listings": [
+            {"id": 1, "priceDetails": {"displayPrice": "From $520,000"}, "media": [],
+             "propertyDetails": {"displayableAddress": "Lot 1, New Tower, Bankstown", "bedrooms": 1}, "listingSlug": "lot-1"},
+        ],
+    },
+]
+
+
+def test_parse_listings_handles_single_listings_and_projects():
+    from listings import parse_listings
+
+    homes = parse_listings(SAMPLE_DOMAIN_RESPONSE)
+    assert [h["address"] for h in homes] == ["5/12 Example Street, Bankstown", "Lot 1, New Tower, Bankstown"]
+    assert homes[0]["url"] == "https://www.domain.com.au/5-12-example-street-bankstown-nsw-2200-2013958589"
+    assert homes[0]["image"].endswith("/image/1")
+    assert homes[1]["image"] is None
+
+
+def test_search_body_targets_one_suburb_under_the_price_limit():
+    from listings import build_search_body
+
+    body = build_search_body("Bankstown", 2200, "Unit/townhouse (strata)", 563_000.4, min_bedrooms=2)
+    assert body["maxPrice"] == 563_000
+    assert body["minBedrooms"] == 2
+    assert body["locations"][0] == {"state": "NSW", "suburb": "Bankstown", "postCode": "2200", "includeSurroundingSuburbs": False}
+    assert "ApartmentUnitFlat" in body["propertyTypes"]
+
+
+def test_search_listings_gets_a_token_then_searches(monkeypatch):
+    import listings
+
+    calls = []
+
+    class FakeResponse:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return self.payload
+
+    def fake_post(url, **kwargs):
+        calls.append((url, kwargs))
+        if url == listings.TOKEN_URL:
+            return FakeResponse({"access_token": "abc"})
+        return FakeResponse(SAMPLE_DOMAIN_RESPONSE)
+
+    monkeypatch.setattr(listings.requests, "post", fake_post)
+    homes = listings.search_listings("id", "secret", "Bankstown", 2200, "Unit/townhouse (strata)", 600_000)
+    assert len(homes) == 2
+    assert calls[0][1]["auth"] == ("id", "secret")
+    assert calls[1][1]["headers"]["Authorization"] == "Bearer abc"
+
+
+def test_listing_site_links_are_built_from_suburb_and_limit():
+    from listings import domain_search_url, realestate_search_url
+
+    assert domain_search_url("Bankstown", 2200, "Unit/townhouse (strata)", 565_000) == \
+        "https://www.domain.com.au/sale/bankstown-nsw-2200/apartment/?price=0-565000"
+    assert domain_search_url("Bass Hill", 2197, "House (non-strata)", 1_000_000) == \
+        "https://www.domain.com.au/sale/bass-hill-nsw-2197/house/?price=0-1000000"
+    assert realestate_search_url("Bass Hill", 2197, "House (non-strata)", 1_000_000) == \
+        "https://www.realestate.com.au/buy/property-house-between-0-1000000-in-bass+hill,+nsw+2197/list-1"
