@@ -222,7 +222,8 @@ def render_rent():
             f"To keep {money(compare_median)} a week at 30% of income, {'each person' if per_bedroom else 'you'} would need to earn about "
             f"**{money(income_needed_to_rent(compare_median))} a year** ({money(compare_median / RENT_STRESS_SHARE)} a week) before tax."
         )
-        col1, col2, col3, col5, col4 = st.columns(5)
+        col1, col2, col3 = st.columns(3)
+        col5, col4, _ = st.columns(3)
         col1.metric(f"Median {rent_word}", money(compare_median), f"{money(compare_median - base_median)} vs {base_label.split(' (')[0]}",
                     delta_color="inverse", help=compare_label)
         col2.metric("Change", f"{nominal:+.1f}%")
@@ -408,7 +409,8 @@ def render_buy():
         f"To buy at that price with your {money(deposit)} deposit at {rate:.2f}%, keeping repayments at 30% of income, "
         f"you'd need a household income of about **{money(income_needed_to_buy(latest['median_price'], deposit, rate, LOAN_YEARS))} a year** before tax."
     )
-    col1, col2, col3, col5, col4 = st.columns(5)
+    col1, col2, col3 = st.columns(3)
+    col5, col4, _ = st.columns(3)
     col1.metric("Median price", short_money(latest["median_price"]), f"{short_money(latest['median_price'] - base['median_price'])} vs {quarter_name(base_quarter)}",
                 delta_color="inverse", help=quarter_name(compare_quarter))
     col2.metric("Change", f"{nominal:+.1f}%")
