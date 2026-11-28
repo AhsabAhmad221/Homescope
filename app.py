@@ -230,7 +230,8 @@ def render_rent():
         col3.metric("After inflation", f"{real:+.1f}%")
         col5.metric("Income needed", f"{short_money(income_needed_to_rent(compare_median))}/yr",
                     help="Yearly income before tax so the median rent is 30% of income, a common benchmark for rental stress.")
-        col4.metric("Leases", f"{short_count(base_leases)} → {short_count(compare_leases)}",
+        col4.metric("Leases", short_count(compare_leases), f"{short_count(base_leases)} in {base_label.split(' (')[0]}",
+                    delta_color="off",
                     help=f"{base_leases:,} leases in {base_label}, {compare_leases:,} in {compare_label}")
 
     st.divider()
