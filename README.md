@@ -133,8 +133,8 @@ Before making live listings public, check Domain's API terms. They ask for a "po
 Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/Pboy221/homescope.git
-cd homescope
+git clone https://github.com/AhsabAhmad221/Homescope.git
+cd Homescope
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
