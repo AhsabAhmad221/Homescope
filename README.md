@@ -2,7 +2,7 @@
 
 **Where can a student or young worker still afford to rent or buy in Sydney, and where have prices jumped the most since 2023?**
 
-**Live demo:** _coming soon_
+**Live demo:** https://homescopensw.streamlit.app
 
 ![Renters view](docs/dashboard_top.png)
 ![Buyers view: borrowing power](docs/buyers_top.png)
