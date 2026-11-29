@@ -13,9 +13,10 @@ def load_mesh_blocks():
         ABS_DIR / "MB_2021_AUST.xlsx",
         usecols=["MB_CODE_2021", "MB_CATEGORY_2021", "SA4_NAME_2021", "GCCSA_CODE_2021", "STATE_CODE_2021"],
         dtype=str,
+        engine="openpyxl",
     )
-    postcodes = pd.read_excel(ABS_DIR / "POA_2021_AUST.xlsx", usecols=["MB_CODE_2021", "POA_CODE_2021"], dtype=str)
-    suburbs = pd.read_excel(ABS_DIR / "SAL_2021_AUST.xlsx", usecols=["MB_CODE_2021", "SAL_NAME_2021"], dtype=str)
+    postcodes = pd.read_excel(ABS_DIR / "POA_2021_AUST.xlsx", usecols=["MB_CODE_2021", "POA_CODE_2021"], dtype=str, engine="openpyxl")
+    suburbs = pd.read_excel(ABS_DIR / "SAL_2021_AUST.xlsx", usecols=["MB_CODE_2021", "SAL_NAME_2021"], dtype=str, engine="openpyxl")
 
     merged = mesh.merge(postcodes, on="MB_CODE_2021", how="inner").merge(suburbs, on="MB_CODE_2021", how="inner")
     merged = merged[(merged["STATE_CODE_2021"] == "1") & (merged["MB_CATEGORY_2021"] == "Residential")]

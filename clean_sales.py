@@ -48,7 +48,7 @@ def find_header_row(sheet, first_column_name):
 
 
 def read_sheet(path, sheet_name, first_column_name):
-    raw = pd.read_excel(path, sheet_name=sheet_name, header=None, dtype=str)
+    raw = pd.read_excel(path, sheet_name=sheet_name, header=None, dtype=str, engine="openpyxl")
     quarter = parse_reporting_period(raw.iloc[1, 0])
     header_row = find_header_row(raw, first_column_name)
     table = raw.iloc[header_row + 1:].copy()

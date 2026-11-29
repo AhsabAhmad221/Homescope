@@ -30,7 +30,7 @@ DWELLING_LABELS = {"F": "Unit/flat", "H": "House", "T": "Townhouse/terrace"}
 
 
 def find_header_row(path, max_rows_to_search=20):
-    preview = pd.read_excel(path, header=None, nrows=max_rows_to_search)
+    preview = pd.read_excel(path, header=None, nrows=max_rows_to_search, engine="openpyxl")
     for row_number, row in preview.iterrows():
         cells = row.astype(str).str.strip().str.lower()
         if cells.isin(["postcode", "post code"]).any():
@@ -50,7 +50,7 @@ def standardise_columns(df):
 
 def read_bond_file(path):
     header_row = find_header_row(path)
-    df = pd.read_excel(path, header=header_row, dtype=str)
+    df = pd.read_excel(path, header=header_row, dtype=str, engine="openpyxl")
     df = standardise_columns(df)
     df["source_file"] = path.name
     return df
